@@ -10,12 +10,36 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { SITE } from '../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.brand,
+  url: SITE.url,
+  image: `${SITE.url}/og-image.png`,
+  founder: { '@type': 'Person', name: SITE.name },
+  telephone: `+${SITE.whatsapp}`,
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    addressCountry: SITE.countryCode,
+  },
+  areaServed: [
+    { '@type': 'City', name: SITE.city },
+    { '@type': 'Country', name: SITE.country },
+  ],
+  priceRange: '$2,600 - $10,500 MXN',
+  sameAs: [SITE.github, SITE.linkedin],
+};
 ---
 
 <BaseLayout
   title="DarkDev | Landing Pages para Negocios en Guadalajara y México"
   description="Diseño y desarrollo landing pages profesionales para negocios locales en Guadalajara y todo México. Con IA, en menos de 5 días. Freelancer web — Russbel Celis."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Navbar brand={SITE.brand} waLink={SITE.waLink} />
   <Hero waLink={SITE.waLink} />
   <Projects />
