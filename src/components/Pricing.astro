@@ -7,48 +7,61 @@ const { waLink } = Astro.props;
 
 const plans = [
   {
-    name: 'Básico',
-    price: '$150',
+    name: 'Presencia',
+    price: '$2,600',
+    regularPrice: '$3,500',
     highlighted: false,
     features: [
-      'Landing de 1 página',
+      'Landing de 1 página (hasta 4 secciones)',
+      'Botón de WhatsApp con mensaje prellenado',
+      'Mapa y horarios de tu negocio',
       'Diseño responsive',
-      'Formulario de contacto',
-      'Botón WhatsApp integrado',
+      'Alta en tu Perfil de Negocio de Google',
       'Entrega en 5 días',
       '2 revisiones',
     ],
-    cta: 'Seleccionar',
+    cta: 'Quiero este plan',
   },
   {
-    name: 'Estándar',
-    price: '$350',
+    name: 'Crecimiento',
+    price: '$5,600',
+    regularPrice: '$7,500',
     highlighted: true,
     features: [
-      'Todo lo del plan Básico',
-      'Hasta 5 secciones',
-      'SEO básico configurado',
+      'Todo lo del plan Presencia',
+      'Hasta 6 secciones',
+      'Galería y testimonios',
+      'Formulario de contacto funcional',
+      'SEO local configurado',
       'Google Analytics',
-      'Animaciones premium',
+      'Conexión de tu dominio',
       '3 revisiones',
     ],
     cta: 'Empezar ahora',
   },
   {
-    name: 'Premium',
-    price: '$650',
+    name: 'Pro',
+    price: '$10,500',
+    regularPrice: '$14,000',
     highlighted: false,
     features: [
-      'Todo lo del Estándar',
-      'Landing multipágina (hasta 3 páginas)',
-      'Chatbot 24/7 en tu sitio web',
-      'Setup de bot IA en Facebook / Instagram',
-      'Soporte 3 meses',
+      'Todo lo del plan Crecimiento',
+      'Sitio de hasta 3 páginas',
+      'Reservas en línea (Cal.com / Calendly)',
+      'WhatsApp Business configurado: catálogo y respuestas automáticas',
+      'Aviso de Privacidad para tu sitio',
+      'Soporte 2 meses',
       'Revisiones ilimitadas',
     ],
-    cta: 'Seleccionar',
+    cta: 'Quiero este plan',
   },
 ];
+
+const maintenance = {
+  price: '$450',
+  regularPrice: '$600',
+  features: 'Cambios menores, dominio y hosting gestionados, respaldos.',
+};
 ---
 
 <section id="precios" class="py-24">
@@ -76,10 +89,14 @@ const plans = [
           )}
 
           <h3 class="text-lg font-heading font-semibold text-on-surface-variant mb-2">{plan.name}</h3>
+          <p class="text-sm text-outline line-through mb-1">
+            {plan.regularPrice} MXN
+          </p>
           <p class="text-4xl font-heading font-bold text-on-surface mb-1">
             {plan.price}
-            <span class="text-base font-normal text-outline"> USD</span>
+            <span class="text-base font-normal text-outline"> MXN</span>
           </p>
+          <p class="text-xs text-secondary font-medium">Precio de lanzamiento</p>
 
           <hr class="border-outline-variant/10 my-6" />
 
@@ -109,8 +126,30 @@ const plans = [
       ))}
     </div>
 
+    <div data-reveal class="mt-12 glass-card rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-outline-variant/10">
+      <div>
+        <h3 class="text-lg font-heading font-semibold text-on-surface mb-1">Mantenimiento mensual</h3>
+        <p class="text-sm text-on-surface-variant">{maintenance.features}</p>
+      </div>
+      <div class="flex items-center gap-6 shrink-0">
+        <p class="text-2xl font-heading font-bold text-on-surface whitespace-nowrap">
+          <span class="text-sm font-normal text-outline line-through mr-2">{maintenance.regularPrice}</span>
+          {maintenance.price}
+          <span class="text-sm font-normal text-outline"> MXN/mes</span>
+        </p>
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border border-outline-variant text-on-surface px-5 py-2.5 rounded-lg font-medium text-sm hover:border-primary hover:text-primary transition-all whitespace-nowrap"
+        >
+          Consultar
+        </a>
+      </div>
+    </div>
+
     <p data-reveal class="text-center text-sm text-outline mt-10">
-      * Precios en USD. 50% adelanto, 50% al entregar. Hosting y dominio no incluidos.
+      * Precios en pesos mexicanos (MXN), IVA incluido. 50% de anticipo, 50% al entregar. Dominio propio no incluido.
     </p>
   </div>
 </section>
