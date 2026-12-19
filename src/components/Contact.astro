@@ -1,9 +1,11 @@
 ---
 interface Props {
   waLink: string;
+  whatsappDisplay: string;
+  location: string;
 }
 
-const { waLink } = Astro.props;
+const { waLink, whatsappDisplay, location } = Astro.props;
 ---
 
 <section id="contacto" class="py-24 bg-surface-dim">
@@ -27,7 +29,7 @@ const { waLink } = Astro.props;
             <div>
               <p class="text-sm text-outline mb-0.5">WhatsApp</p>
               <a href={waLink} target="_blank" rel="noopener noreferrer" class="text-on-surface hover:text-primary transition-colors">
-                +51 966 341 277
+                {whatsappDisplay}
               </a>
             </div>
           </div>
@@ -39,7 +41,7 @@ const { waLink } = Astro.props;
             </div>
             <div>
               <p class="text-sm text-outline mb-0.5">Ubicación</p>
-              <p class="text-on-surface">Lima, Perú</p>
+              <p class="text-on-surface">{location}</p>
             </div>
           </div>
 
