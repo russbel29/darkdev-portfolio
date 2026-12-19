@@ -12,6 +12,8 @@ export const SITE = {
   country: 'México',
   countryCode: 'MX',
   email: 'russbel.celis12@gmail.com',
+  // Web3Forms access keys are public by design: they only allow sending to the owner's inbox.
+  web3formsKey: 'b0463509-a8c8-4359-8d89-82238f34edf4',
   whatsapp,
   whatsappDisplay: '+52 33 2922 9104',
   waLink: `https://wa.me/${whatsapp}?text=${whatsappMsg}`,
