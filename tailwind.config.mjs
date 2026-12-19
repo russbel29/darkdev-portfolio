@@ -21,8 +21,8 @@ export default {
         'secondary-dim': '#acedff',
       },
       fontFamily: {
-        heading: ['"Space Grotesk"', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        heading: ['"Space Grotesk Variable"', '"Space Grotesk"', 'sans-serif'],
+        body: ['"Inter Variable"', 'Inter', 'sans-serif'],
       },
     },
   },

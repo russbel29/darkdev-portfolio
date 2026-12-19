@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 interface Props {
   waLink: string;
 }
@@ -103,7 +104,7 @@ const maintenance = {
           <ul class="space-y-3 mb-8">
             {plan.features.map((feature) => (
               <li class="flex items-start gap-3 text-sm text-on-surface-variant">
-                <span class="material-symbols-outlined text-secondary text-lg leading-5">check_circle</span>
+                <Icon name="check_circle" class="text-secondary text-lg leading-5" />
                 {feature}
               </li>
             ))}

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import russbel from '../assets/russbel.jpg';
 const skills = ['HTML / CSS / JS', 'React & Tailwind', 'Inteligencia Artificial', 'UI/UX Design'];
 ---
 
@@ -8,11 +10,14 @@ const skills = ['HTML / CSS / JS', 'React & Tailwind', 'Inteligencia Artificial'
       <!-- Photo -->
       <div data-reveal class="w-full md:w-5/12 shrink-0">
         <div class="aspect-square rounded-2xl glass-card neon-glow overflow-hidden border border-primary-container/20 grayscale hover:grayscale-0 transition-all duration-700">
-          <img
-            src="/russbel.jpg"
+          <Image
+            src={russbel}
             alt="Russbel Celis — DarkDev"
+            width={200}
+            height={250}
             class="w-full h-full object-cover"
             loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
