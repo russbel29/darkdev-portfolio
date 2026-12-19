@@ -1,0 +1,102 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<LegalLayout
+  title="Términos y Condiciones"
+  description="Términos y Condiciones de los servicios de diseño y desarrollo web de DarkDev."
+>
+  <p>
+    Estos Términos y Condiciones regulan los servicios de diseño y desarrollo web que ofrece
+    <strong>{SITE.name}</strong>, bajo el nombre comercial <strong>{SITE.brand}</strong>, en
+    {SITE.city}, {SITE.region}, {SITE.country}. Al contratar un servicio aceptas estos términos.
+  </p>
+
+  <h2>1. Servicios</h2>
+  <p>
+    {SITE.brand} diseña y desarrolla sitios web y landing pages. El alcance de cada proyecto es el descrito
+    en el plan elegido y, en su caso, en la cotización enviada por escrito (correo o WhatsApp). Cualquier
+    trabajo fuera de ese alcance se cotiza por separado.
+  </p>
+
+  <h2>2. Precios</h2>
+  <p>
+    Los precios se expresan en pesos mexicanos (MXN) e incluyen IVA. Los precios marcados como "precio de
+    lanzamiento" son promocionales y pueden cambiar; se respeta el precio vigente al momento de aceptar la
+    cotización.
+  </p>
+
+  <h2>3. Forma de pago</h2>
+  <ul>
+    <li>50% de anticipo para iniciar el proyecto.</li>
+    <li>50% restante al aprobar la versión final, antes de la publicación.</li>
+    <li>El mantenimiento mensual se paga por adelantado cada mes.</li>
+  </ul>
+
+  <h2>4. Plazos de entrega</h2>
+  <p>
+    Los plazos se cuentan en días hábiles a partir de que recibimos el anticipo <strong>y</strong> el
+    contenido necesario (textos, fotos, logotipo y datos del negocio). Los retrasos en la entrega de ese
+    contenido o en las respuestas del cliente recorren la fecha de entrega.
+  </p>
+
+  <h2>5. Revisiones</h2>
+  <p>
+    Cada plan incluye el número de rondas de revisión indicado. Una ronda es un conjunto de ajustes
+    enviados juntos sobre el diseño acordado. Los cambios de estructura, de alcance o de diseño completo
+    no son revisiones y se cotizan por separado.
+  </p>
+
+  <h2>6. Responsabilidades del cliente</h2>
+  <ul>
+    <li>Proporcionar contenido veraz y del que tenga los derechos de uso.</li>
+    <li>Revisar y aprobar las entregas en un plazo razonable.</li>
+    <li>Contratar y mantener los servicios de terceros que el proyecto requiera.</li>
+  </ul>
+
+  <h2>7. Servicios de terceros</h2>
+  <p>
+    El dominio, el hospedaje y herramientas como Google, WhatsApp Business, Cal.com o Calendly pertenecen
+    a terceros y se rigen por sus propios términos. El dominio propio no está incluido en los planes y
+    queda registrado a nombre del cliente.
+  </p>
+
+  <h2>8. Propiedad del sitio</h2>
+  <p>
+    Una vez liquidado el 100% del proyecto, el cliente es dueño del sitio entregado y de su contenido.
+    {SITE.brand} puede mostrar el proyecto en su portafolio, salvo que el cliente solicite lo contrario por
+    escrito.
+  </p>
+
+  <h2>9. Resultados</h2>
+  <p>
+    {SITE.brand} aplica buenas prácticas de diseño, rendimiento y SEO, pero no garantiza un número
+    determinado de clientes, ventas ni posiciones en buscadores, ya que dependen de factores fuera de su
+    control.
+  </p>
+
+  <h2>10. Cancelación</h2>
+  <p>
+    El cliente puede cancelar el proyecto en cualquier momento. El anticipo cubre el trabajo ya realizado y
+    no es reembolsable una vez iniciado el proyecto. El mantenimiento mensual puede cancelarse avisando
+    antes del siguiente periodo.
+  </p>
+
+  <h2>11. Privacidad</h2>
+  <p>
+    El tratamiento de datos personales se rige por nuestro <a href="/aviso-de-privacidad">Aviso de Privacidad</a>.
+  </p>
+
+  <h2>12. Legislación y jurisdicción</h2>
+  <p>
+    Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia,
+    las partes se someten a los tribunales competentes de {SITE.city}, {SITE.region}.
+  </p>
+
+  <h2>13. Contacto</h2>
+  <p>
+    Dudas sobre estos términos: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o WhatsApp
+    <a href={SITE.waLink} target="_blank" rel="noopener noreferrer">{SITE.whatsappDisplay}</a>.
+  </p>
+</LegalLayout>

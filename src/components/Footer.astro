@@ -1,4 +1,6 @@
 ---
+import { SITE } from '../data/site';
+
 interface Props {
   brand: string;
   year: string;
@@ -12,14 +14,14 @@ const { brand, year, location } = Astro.props;
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       <!-- Logo -->
-      <a href="#" class="text-xl font-heading font-bold text-on-surface">
+      <a href="/" class="text-xl font-heading font-bold text-on-surface">
         {brand.slice(0, 4)}<span class="text-primary-container">{brand.slice(4)}</span>
       </a>
 
       <!-- Social links -->
       <div class="flex items-center gap-6">
         <a
-          href="https://github.com/russbel29"
+          href={SITE.github}
           target="_blank"
           rel="noopener noreferrer"
           class="text-on-surface-variant hover:text-primary transition-colors text-sm"
@@ -27,7 +29,7 @@ const { brand, year, location } = Astro.props;
           Github
         </a>
         <a
-          href="https://www.linkedin.com/in/russbel-celis-celestino-4285b52ba/"
+          href={SITE.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           class="text-on-surface-variant hover:text-primary transition-colors text-sm"
@@ -41,5 +43,11 @@ const { brand, year, location } = Astro.props;
         &copy; {year} {brand} &middot; {location} &middot; Hecho con IA + código
       </p>
     </div>
+
+    <!-- Legal links -->
+    <nav aria-label="Legal" class="mt-6 flex flex-wrap justify-center md:justify-end gap-6">
+      <a href="/aviso-de-privacidad" class="text-xs text-outline hover:text-primary transition-colors">Aviso de Privacidad</a>
+      <a href="/terminos" class="text-xs text-outline hover:text-primary transition-colors">Términos y Condiciones</a>
+    </nav>
   </div>
 </footer>

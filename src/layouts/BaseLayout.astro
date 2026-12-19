@@ -125,7 +125,7 @@ const { title, description } = Astro.props;
               const id = entry.target.getAttribute('id');
               navLinks.forEach((link) => {
                 link.classList.remove('text-primary');
-                if (link.getAttribute('href') === `#${id}`) {
+                if (link.getAttribute('href') === `/#${id}`) {
                   link.classList.add('text-primary');
                 }
               });

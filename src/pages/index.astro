@@ -9,38 +9,24 @@ import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-
-const whatsapp = '523329229104';
-const whatsappMsg = encodeURIComponent('Hola Dark, quiero una landing page');
-
-const DATA = {
-  brand: 'DarkDev',
-  name: 'Russbel Celis Celestino',
-  alias: 'Dark',
-  city: 'Guadalajara, Jalisco',
-  country: 'México',
-  whatsapp,
-  whatsappDisplay: '+52 33 2922 9104',
-  waLink: `https://wa.me/${whatsapp}?text=${whatsappMsg}`,
-  year: String(new Date().getFullYear()),
-};
+import { SITE } from '../data/site';
 ---
 
 <BaseLayout
   title="DarkDev | Landing Pages para Negocios en Guadalajara y México"
   description="Diseño y desarrollo landing pages profesionales para negocios locales en Guadalajara y todo México. Con IA, en menos de 5 días. Freelancer web — Russbel Celis."
 >
-  <Navbar brand={DATA.brand} waLink={DATA.waLink} />
-  <Hero waLink={DATA.waLink} />
+  <Navbar brand={SITE.brand} waLink={SITE.waLink} />
+  <Hero waLink={SITE.waLink} />
   <Projects />
-  <Process waLink={DATA.waLink} />
-  <Pricing waLink={DATA.waLink} />
+  <Process waLink={SITE.waLink} />
+  <Pricing waLink={SITE.waLink} />
   <About />
   <Contact
-    waLink={DATA.waLink}
-    whatsappDisplay={DATA.whatsappDisplay}
-    location={`${DATA.city}, ${DATA.country}`}
+    waLink={SITE.waLink}
+    whatsappDisplay={SITE.whatsappDisplay}
+    location={`${SITE.city}, ${SITE.region}, ${SITE.country}`}
   />
-  <Footer brand={DATA.brand} year={DATA.year} location={`${DATA.city.split(',')[0]}, ${DATA.country}`} />
-  <WhatsAppButton waLink={DATA.waLink} />
+  <Footer brand={SITE.brand} year={SITE.year} location={`${SITE.city}, ${SITE.country}`} />
+  <WhatsAppButton waLink={SITE.waLink} />
 </BaseLayout>
