@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://darkdev-portfolio.vercel.app/sitemap.xml

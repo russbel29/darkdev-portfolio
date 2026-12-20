@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 interface Props {
   waLink: string;
 }
@@ -16,7 +17,7 @@ const steps = [
     number: 2,
     title: 'Diseño & Desarrollo',
     icon: 'terminal',
-    description: 'Creo tu landing con IA y la refino con código. 3 rondas de revisión incluidas.',
+    description: 'Creo tu landing con IA y la refino con código. Revisiones incluidas según tu plan.',
   },
   {
     number: 3,
@@ -42,7 +43,7 @@ const steps = [
       {steps.map((step) => (
         <div class="relative flex flex-col items-center text-center">
           <div class="w-24 h-24 rounded-2xl bg-surface-container border border-outline-variant/20 flex items-center justify-center mb-6 relative z-10">
-            <span class="material-symbols-outlined text-3xl text-primary">{step.icon}</span>
+            <Icon name={step.icon} class="text-3xl text-primary" />
           </div>
           <h3 class="text-lg font-heading font-semibold text-on-surface mb-2">
             {step.number}. {step.title}

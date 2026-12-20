@@ -1,0 +1,91 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<LegalLayout
+  title="Aviso de Privacidad"
+  description="Aviso de Privacidad de DarkDev: qué datos personales recabamos, para qué los usamos y cómo ejercer tus derechos ARCO."
+>
+  <h2>1. Responsable de tus datos</h2>
+  <p>
+    <strong>{SITE.name}</strong>, quien opera bajo el nombre comercial <strong>{SITE.brand}</strong>, con
+    domicilio en {SITE.city}, {SITE.region}, {SITE.country}, es responsable del tratamiento de los datos
+    personales que nos proporciones, conforme a la Ley Federal de Protección de Datos Personales en
+    Posesión de los Particulares y demás normativa aplicable.
+  </p>
+  <p>Contacto para temas de privacidad: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+  <h2>2. Datos personales que recabamos</h2>
+  <p>Cuando nos escribes por el formulario de contacto, WhatsApp o correo, podemos recabar:</p>
+  <ul>
+    <li>Nombre completo.</li>
+    <li>Correo electrónico y/o número de teléfono (WhatsApp).</li>
+    <li>Nombre de tu negocio o proyecto.</li>
+    <li>La información que incluyas en tu mensaje.</li>
+  </ul>
+  <p>No recabamos datos personales sensibles ni datos financieros a través de este sitio.</p>
+
+  <h2>3. Para qué usamos tus datos</h2>
+  <p><strong>Finalidades necesarias</strong> para la relación que nos solicitas:</p>
+  <ul>
+    <li>Responder tus mensajes y solicitudes de información.</li>
+    <li>Elaborar y enviarte cotizaciones.</li>
+    <li>Prestar los servicios contratados y dar seguimiento al proyecto.</li>
+  </ul>
+  <p>
+    No usamos tus datos para finalidades secundarias como publicidad o envío masivo de promociones. Si en
+    el futuro quisiéramos hacerlo, te pediremos tu consentimiento previamente.
+  </p>
+
+  <h2>4. Con quién compartimos tus datos</h2>
+  <p>
+    No vendemos ni cedemos tus datos personales. Para operar este sitio nos apoyamos en proveedores que
+    tratan los datos únicamente por nuestra cuenta y para las finalidades descritas:
+  </p>
+  <ul>
+    <li><strong>Web3Forms</strong>: recibe los mensajes del formulario y nos los reenvía por correo.</li>
+    <li><strong>Vercel</strong>: aloja este sitio web.</li>
+    <li><strong>WhatsApp (Meta)</strong>: si decides contactarnos por ese medio.</li>
+  </ul>
+  <p>
+    Solo compartiremos tus datos con autoridades cuando una ley o un requerimiento legítimo de autoridad
+    competente nos obligue a hacerlo.
+  </p>
+
+  <h2>5. Cookies y tecnologías de rastreo</h2>
+  <p>
+    Este sitio no utiliza cookies propias, de publicidad ni de analítica. Nuestro proveedor de hospedaje
+    puede registrar datos técnicos (como la dirección IP y el navegador) únicamente para operar y proteger
+    el servicio.
+  </p>
+
+  <h2>6. Tus derechos ARCO y revocación del consentimiento</h2>
+  <p>
+    Tienes derecho a <strong>Acceder</strong> a tus datos, <strong>Rectificarlos</strong>,
+    <strong>Cancelarlos</strong> u <strong>Oponerte</strong> a su tratamiento, así como a revocar el
+    consentimiento que nos hayas otorgado. Para ejercerlos, envía un correo a
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a> con:
+  </p>
+  <ul>
+    <li>Tu nombre y un medio para comunicarte contigo.</li>
+    <li>Una descripción clara del derecho que deseas ejercer y de los datos involucrados.</li>
+    <li>Un documento que acredite tu identidad (o la de tu representante legal).</li>
+  </ul>
+  <p>
+    Te responderemos en un plazo máximo de 20 días hábiles contados desde que recibamos tu solicitud
+    completa.
+  </p>
+
+  <h2>7. Conservación de los datos</h2>
+  <p>
+    Conservamos tus datos solo el tiempo necesario para cumplir las finalidades descritas y las
+    obligaciones legales aplicables. Después los eliminamos de forma segura.
+  </p>
+
+  <h2>8. Cambios a este aviso</h2>
+  <p>
+    Podemos actualizar este Aviso de Privacidad. Cualquier cambio se publicará en esta misma página,
+    indicando la fecha de la última actualización.
+  </p>
+</LegalLayout>

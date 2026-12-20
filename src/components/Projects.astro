@@ -1,33 +1,36 @@
 ---
+import { Image } from 'astro:assets';
+import brigithPreview from '../assets/brigith-perla-preview.png';
+import Icon from './Icon.astro';
 const projects = [
   {
     title: 'Brigith & Perla Beauty House',
     category: 'Belleza',
     description: 'Landing page elegante para estudio de belleza en San Juan de Lurigancho. Diseño cálido, sección de servicios, galería de trabajos y reserva directa por WhatsApp.',
     stack: ['Astro', 'Tailwind', 'SEO'],
-    image: '/brigith-perla-preview.png',
+    image: brigithPreview,
     link: 'https://brigith-perla-beauty.vercel.app/',
-    plan: 'Plan Básico',
+    badge: 'Cliente real',
   },
   {
     title: 'Fogón Criollo',
     category: 'Gastronomía',
-    description: 'Plataforma de reservas con integración de menú digital dinámico para restaurante criollo.',
-    stack: ['Astro', 'Tailwind', 'API'],
+    description: 'Propuesta de landing para restaurante con menú digital y reservas por WhatsApp.',
+    stack: ['Astro', 'Tailwind'],
     icon: 'restaurant',
     gradient: 'from-orange-950 to-red-900',
     link: null,
-    plan: null,
+    badge: 'Concepto',
   },
   {
     title: 'Estudio Lex',
     category: 'Legal',
-    description: 'Landing corporativa de alta conversión para servicios de asesoría legal en San Isidro.',
-    stack: ['Vanilla JS', 'SEO', 'Accessibility'],
+    description: 'Propuesta de landing corporativa para un despacho de asesoría legal.',
+    stack: ['Vanilla JS', 'SEO', 'Accesibilidad'],
     icon: 'gavel',
     gradient: 'from-slate-900 to-zinc-800',
     link: null,
-    plan: null,
+    badge: 'Concepto',
   },
 ];
 ---
@@ -37,6 +40,9 @@ const projects = [
     <div data-reveal class="mb-12">
       <p class="text-sm text-secondary font-medium uppercase tracking-widest mb-2">Portafolio Seleccionado</p>
       <h2 class="text-4xl md:text-5xl font-heading font-bold tracking-tight">Proyectos recientes</h2>
+      <p class="text-on-surface-variant mt-3 max-w-2xl">
+        Trabajo con clientes reales y propuestas conceptuales que muestran mi estilo.
+      </p>
     </div>
 
     <div class="grid gap-8 md:grid-cols-3">
@@ -48,22 +54,31 @@ const projects = [
           <!-- Preview image or gradient placeholder -->
           <div class={`relative h-48 overflow-hidden ${!project.image ? `bg-gradient-to-br ${project.gradient} flex items-center justify-center` : ''}`}>
             {project.image ? (
-              <img
+              <Image
                 src={project.image}
                 alt={`Preview de ${project.title}`}
+                width={640}
+                height={400}
+                widths={[400, 640]}
+                sizes="(min-width: 768px) 33vw, 100vw"
                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
-              <span class="material-symbols-outlined text-5xl text-white/60">{project.icon}</span>
+              <Icon name={project.icon} class="text-5xl text-white/60" />
             )}
             <span class="absolute top-3 left-3 bg-surface/80 text-on-surface-variant text-xs px-3 py-1 rounded-full backdrop-blur-sm">
               {project.category}
             </span>
-            {project.plan && (
-              <span class="absolute top-3 right-3 bg-secondary/90 text-white text-xs px-3 py-1 rounded-full backdrop-blur-sm font-medium">
-                {project.plan}
-              </span>
-            )}
+            <span
+              class:list={[
+                'absolute top-3 right-3 text-xs px-3 py-1 rounded-full backdrop-blur-sm font-medium',
+                project.link ? 'bg-secondary/90 text-surface-dim' : 'bg-surface/80 text-outline border border-outline-variant/30',
+              ]}
+            >
+              {project.badge}
+            </span>
           </div>
 
           <!-- Content -->
@@ -91,7 +106,7 @@ const projects = [
                 class="inline-flex items-center gap-2 text-sm text-secondary font-medium hover:underline mt-auto"
               >
                 Ver sitio en vivo
-                <span class="material-symbols-outlined text-base">open_in_new</span>
+                <Icon name="open_in_new" class="text-base" />
               </a>
             )}
           </div>

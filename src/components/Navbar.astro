@@ -11,17 +11,17 @@ const { brand, waLink } = Astro.props;
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
-      <a href="#" class="text-xl font-heading font-bold text-on-surface">
+      <a href="/" class="text-xl font-heading font-bold text-on-surface">
         {brand.slice(0, 4)}<span class="text-primary-container">{brand.slice(4)}</span>
       </a>
 
       <!-- Desktop Links -->
       <div class="hidden md:flex items-center gap-8">
-        <a data-nav-link href="#proyectos" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Proyectos</a>
-        <a data-nav-link href="#proceso" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Proceso</a>
-        <a data-nav-link href="#precios" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Precios</a>
-        <a data-nav-link href="#sobre-mi" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Sobre mí</a>
-        <a data-nav-link href="#contacto" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
+        <a data-nav-link href="/#proyectos" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Proyectos</a>
+        <a data-nav-link href="/#proceso" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Proceso</a>
+        <a data-nav-link href="/#precios" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Precios</a>
+        <a data-nav-link href="/#sobre-mi" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Sobre mí</a>
+        <a data-nav-link href="/#contacto" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
       </div>
 
       <!-- CTA -->
@@ -50,11 +50,11 @@ const { brand, waLink } = Astro.props;
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-outline-variant/10">
     <div class="px-4 py-4 flex flex-col gap-4">
-      <a data-nav-link href="#proyectos" class="text-on-surface-variant hover:text-primary transition-colors">Proyectos</a>
-      <a data-nav-link href="#proceso" class="text-on-surface-variant hover:text-primary transition-colors">Proceso</a>
-      <a data-nav-link href="#precios" class="text-on-surface-variant hover:text-primary transition-colors">Precios</a>
-      <a data-nav-link href="#sobre-mi" class="text-on-surface-variant hover:text-primary transition-colors">Sobre mí</a>
-      <a data-nav-link href="#contacto" class="text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
+      <a data-nav-link href="/#proyectos" class="text-on-surface-variant hover:text-primary transition-colors">Proyectos</a>
+      <a data-nav-link href="/#proceso" class="text-on-surface-variant hover:text-primary transition-colors">Proceso</a>
+      <a data-nav-link href="/#precios" class="text-on-surface-variant hover:text-primary transition-colors">Precios</a>
+      <a data-nav-link href="/#sobre-mi" class="text-on-surface-variant hover:text-primary transition-colors">Sobre mí</a>
+      <a data-nav-link href="/#contacto" class="text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
       <a
         href={waLink}
         target="_blank"
