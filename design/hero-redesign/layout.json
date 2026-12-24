@@ -1,0 +1,21 @@
+{
+  "arrangement": "free",
+  "positions": {
+    "system": {
+      "x": 0,
+      "y": 1276
+    },
+    "01-producto-al-frente.html": {
+      "x": 1520,
+      "y": 1276
+    },
+    "02-editorial-humano.html": {
+      "x": 3582,
+      "y": 1246
+    },
+    "03-resultado-primero.html": {
+      "x": 2355,
+      "y": 0
+    }
+  }
+}

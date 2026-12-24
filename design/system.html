@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DarkDev · Design system</title>
+<style>
+:root{
+  --surface:#131318;--surface-dim:#0e0e13;--surface-low:#1b1b20;--surface-container:#1f1f25;--surface-high:#2a292f;--surface-highest:#35343a;
+  --on-surface:#e4e1e9;--on-surface-variant:#ccc3d8;--outline:#958da1;--outline-variant:#4a4455;
+  --primary:#d2bbff;--primary-container:#7c3aed;--on-primary-container:#ede0ff;--secondary:#4cd7f6;--secondary-dim:#acedff;--whatsapp:#25D366;
+  --font-heading:"Space Grotesk Variable","Space Grotesk","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter Variable",Inter,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--on-surface);font-family:var(--font-body);-webkit-font-smoothing:antialiased;width:1440px;padding:64px 80px 96px}
+h1,h2,h3{font-family:var(--font-heading);margin:0}
+h1{font-size:48px;letter-spacing:-.04em}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--outline);font-family:var(--font-body);font-weight:600;margin:56px 0 20px;padding-top:24px;border-top:1px solid var(--outline-variant)}
+p{margin:0}
+.lead{color:var(--on-surface-variant);margin-top:8px}
+.grid{display:grid;gap:16px}
+.sw{display:grid;grid-template-columns:repeat(8,1fr)}
+.sw div{border:1px solid var(--outline-variant);border-radius:8px;overflow:hidden;font-size:12px;background:var(--surface-low)}
+.sw i{display:block;height:72px}
+.sw b{display:block;padding:10px 10px 0;font-weight:600;color:var(--on-surface)}
+.sw span{display:block;padding:2px 10px 10px;color:var(--outline);font-family:ui-monospace,Consolas,monospace}
+.row{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--outline);font-family:ui-monospace,Consolas,monospace;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font:500 16px var(--font-body);cursor:pointer;transition:all 300ms cubic-bezier(.4,0,.2,1);text-decoration:none}
+.btn-p{background:var(--primary-container);color:var(--on-primary-container);border:1px solid transparent}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-s{background:transparent;color:var(--on-surface);border:1px solid var(--outline-variant)}
+.btn-s:hover{border-color:var(--primary);color:var(--primary)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.sp div{background:var(--primary-container);height:20px;border-radius:2px}
+.sp{display:grid;gap:10px;font-size:13px;color:var(--on-surface-variant)}
+.sp p{display:grid;grid-template-columns:200px auto;align-items:center;gap:16px}
+.shadow{width:200px;height:96px;border-radius:8px;background:var(--surface-container);display:grid;place-items:center;font-size:13px;color:var(--on-surface-variant)}
+.glass{background:rgba(31,31,37,.7);backdrop-filter:blur(24px);border:1px solid rgba(149,141,161,.1);border-radius:8px;padding:20px;width:300px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--surface-container);border:1px solid rgba(74,68,85,.2);border-radius:9999px;padding:6px 16px;font-size:14px;color:var(--on-surface-variant)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--secondary)}
+.gt{background:linear-gradient(135deg,#d2bbff,#4cd7f6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font:700 40px var(--font-heading)}
+.mo{width:120px;height:44px;border-radius:8px;background:var(--surface-container);border:1px solid var(--outline-variant);display:grid;place-items:center;font-size:12px}
+.mo-demo{display:flex;gap:24px;align-items:center}
+.ball{width:28px;height:28px;border-radius:50%;background:var(--primary-container);animation:slide 2s cubic-bezier(.4,0,.2,1) infinite alternate}
+@keyframes slide{to{transform:translateX(200px)}}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;background:var(--surface-dim);border:1px solid var(--outline-variant);border-radius:8px}
+.nav nav{display:flex;gap:32px;font-size:14px}
+.nav nav a{color:var(--on-surface-variant);text-decoration:none;transition:color 300ms}
+.nav nav a:hover{color:var(--primary)}
+.logo{font:700 20px var(--font-heading)}.logo b{color:var(--primary-container)}
+.wa{width:64px;height:64px;border-radius:50%;background:var(--whatsapp);display:grid;place-items:center;box-shadow:0 10px 15px -3px rgba(0,0,0,.4)}
+.wa svg{width:32px;height:32px;fill:#fff}
+@media (prefers-reduced-motion:reduce){.ball{animation:none}.btn,.nav nav a{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dark<span style="color:var(--primary-container)">Dev</span> · design system</h1>
+  <p class="lead">Synced read-only from <code>tailwind.config.mjs</code> and <code>src/layouts/BaseLayout.astro</code>. Fonts render with system stacks here; the site self-hosts Inter and Space Grotesk.</p>
+</header>
+<main>
+<h2>Colors</h2>
+<div class="grid sw">
+  <div><i style="background:#131318"></i><b>surface</b><span>#131318</span></div>
+  <div><i style="background:#0e0e13"></i><b>surface-dim</b><span>#0e0e13</span></div>
+  <div><i style="background:#1b1b20"></i><b>surface-low</b><span>#1b1b20</span></div>
+  <div><i style="background:#1f1f25"></i><b>surface-container</b><span>#1f1f25</span></div>
+  <div><i style="background:#2a292f"></i><b>surface-high</b><span>#2a292f</span></div>
+  <div><i style="background:#35343a"></i><b>surface-highest</b><span>#35343a</span></div>
+  <div><i style="background:#e4e1e9"></i><b>on-surface</b><span>#e4e1e9</span></div>
+  <div><i style="background:#ccc3d8"></i><b>on-surface-variant</b><span>#ccc3d8</span></div>
+  <div><i style="background:#958da1"></i><b>outline</b><span>#958da1</span></div>
+  <div><i style="background:#4a4455"></i><b>outline-variant</b><span>#4a4455</span></div>
+  <div><i style="background:#d2bbff"></i><b>primary</b><span>#d2bbff</span></div>
+  <div><i style="background:#7c3aed"></i><b>primary-container</b><span>#7c3aed</span></div>
+  <div><i style="background:#ede0ff"></i><b>on-primary-container</b><span>#ede0ff</span></div>
+  <div><i style="background:#4cd7f6"></i><b>secondary</b><span>#4cd7f6</span></div>
+  <div><i style="background:#acedff"></i><b>secondary-dim</b><span>#acedff</span></div>
+  <div><i style="background:#25D366"></i><b>whatsapp</b><span>#25D366</span></div>
+</div>
+
+<h2>Typography</h2>
+<div class="grid" style="grid-template-columns:1.3fr 1fr;gap:48px">
+  <div>
+    <p class="tag">font-heading · Space Grotesk Variable · bold · tracking-tighter · leading .95</p>
+    <p style="font:700 96px/.95 var(--font-heading);letter-spacing:-.05em;margin:12px 0 28px">Landing pages que convierten</p>
+    <p class="tag">text-3xl/4xl · heading · bold (stats)</p>
+    <p style="font:700 36px var(--font-heading);margin:8px 0 28px">&lt; 5 días</p>
+    <p class="tag">text-xl · body · on-surface-variant · leading-relaxed</p>
+    <p style="font-size:20px;line-height:1.625;color:var(--on-surface-variant);margin-top:8px;max-width:640px">Diseño y desarrollo landing pages profesionales para negocios locales en Guadalajara y todo México.</p>
+  </div>
+  <div>
+    <p class="tag">font-body · Inter Variable</p>
+    <p style="font-size:16px;margin:8px 0">Base 16 · Cotiza por WhatsApp</p>
+    <p style="font-size:14px;margin:8px 0;color:var(--outline)">text-sm 14 · Entrega veloz (outline)</p>
+    <p style="font-size:14px;margin:8px 0;color:var(--on-surface-variant)">text-sm 14 · Nav link (on-surface-variant)</p>
+    <p class="tag" style="margin-top:20px">Contraste: primary-container (#7c3aed) sobre surface ≈ 2.9:1 → solo relleno, no texto.</p>
+  </div>
+</div>
+
+<h2>Spacing</h2>
+<div class="sp">
+  <p><span>gutter mobile · 16px</span><div style="width:16px"></div></p>
+  <p><span>gutter sm · 24px</span><div style="width:24px"></div></p>
+  <p><span>gutter lg · gap-8 · 32px</span><div style="width:32px"></div></p>
+  <p><span>gap-12 · 48px</span><div style="width:48px"></div></p>
+  <p><span>hero py-20 · 80px</span><div style="width:80px"></div></p>
+  <p><span>nav h-16 · 64px · container max-w-7xl</span><div style="width:64px"></div></p>
+</div>
+
+<h2>Radius</h2>
+<div class="row">
+  <div><div class="mo" style="border-radius:8px">rounded-lg</div><p class="tag">8px</p></div>
+  <div><div class="mo" style="border-radius:9999px">rounded-full</div><p class="tag">9999px</p></div>
+</div>
+
+<h2>Shadows</h2>
+<div class="row">
+  <div><div class="shadow" style="box-shadow:0 0 40px rgba(124,58,237,.2)">neon-glow</div><p class="tag">0 0 40px rgba(124,58,237,.2)</p></div>
+  <div><div class="shadow" style="box-shadow:0 10px 15px -3px rgba(124,58,237,.1),0 4px 6px -4px rgba(124,58,237,.1)">nav-scrolled</div><p class="tag">shadow-lg shadow-primary-container/10</p></div>
+  <div><div class="shadow" style="box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)">float-button</div><p class="tag">shadow-lg</p></div>
+</div>
+
+<h2>Motion</h2>
+<div class="mo-demo">
+  <div><div class="ball"></div><p class="tag" style="margin-top:10px">300ms cubic-bezier(.4,0,.2,1) (demo 2s)</p></div>
+  <p class="lead" style="max-width:700px">reveal: opacity + translateY(20px) in 600ms ease, threshold 0.1 · hover transitions 300ms · ping 1s / pulse 2s loops. Reduced motion: no reveal travel, no loops, scroll-behavior auto.</p>
+</div>
+
+<h2>Components</h2>
+<div class="grid" style="gap:32px">
+  <div class="nav">
+    <a class="logo" href="#" style="color:var(--on-surface);text-decoration:none">Dark<b>Dev</b></a>
+    <nav aria-label="Ejemplo"><a href="#">Proyectos</a><a href="#">Proceso</a><a href="#">Precios</a><a href="#">Sobre mí</a><a href="#">Contacto</a></nav>
+    <a class="btn btn-p" style="padding:8px 20px;font-size:14px" href="#">Contáctame</a>
+  </div>
+  <div class="row" style="align-items:center">
+    <a class="btn btn-p" href="#">Ver mis proyectos</a>
+    <a class="btn btn-s" href="#">Cotiza por WhatsApp →</a>
+    <span class="badge"><span class="dot"></span>✦ Disponible para proyectos</span>
+    <div class="glass"><b style="font-family:var(--font-heading)">glass-card</b><p class="tag">blur 24px · rgba(31,31,37,.7)</p></div>
+    <div class="wa" role="img" aria-label="Botón flotante de WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.4.7 4.6 1.8 6.5L3 29l6.7-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3z" fill="#fff"/></svg></div>
+    <span class="gt">convierten</span>
+  </div>
+</div>
+</main>
+</body>
+</html>
