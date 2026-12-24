@@ -49,6 +49,14 @@ const ogImage = new URL('/og-image.png', Astro.site ?? SITE.url).href;
         scroll-behavior: smooth;
       }
 
+      /* Scale the whole rem-based layout on large screens, like browser zoom:
+         16px at 1440px wide, growing with the viewport up to 28px (175%). */
+      @media (min-width: 1440px) {
+        html {
+          font-size: min(calc(100vw / 90), 28px);
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
