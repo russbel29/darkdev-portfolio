@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import preview from '../../assets/brigith-perla-preview.png';
+import Icon from '../Icon.astro';
+import ChatMock from './ChatMock.astro';
+
+const steps = [
+  { title: 'Te buscan', text: 'en Google' },
+  { title: 'Ven tu landing', text: 'y entienden rápido' },
+  { title: 'Te escriben', text: 'por WhatsApp' },
+];
+---
+
+<figure class="m-0 relative">
+  <ol class="steps mb-5 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-3 sm:gap-2">
+    {
+      steps.map((s) => (
+        <li class="step flex items-center gap-2.5 border-l-2 border-outline-variant pl-3 text-sm leading-[1.35] text-on-surface-variant sm:items-start sm:border-l-0 sm:border-t-2 sm:pl-0 sm:pt-3">
+          <span>
+            <b class="block font-semibold text-on-surface">{s.title}</b>
+            {s.text}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="scene relative mx-auto grid max-w-[640px] grid-cols-1 items-start lg:mx-0 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_232px]">
+    <div class="relative z-[1] pt-1">
+      <div class="mb-3.5 flex max-w-none items-center gap-2.5 rounded-full border border-outline-variant bg-surface-container px-[18px] py-2.5 text-sm text-on-surface sm:max-w-[300px]">
+        <Icon name="search" class="text-base text-outline" />
+        <span>estética en Guadalajara</span>
+      </div>
+      <div class="rounded-[10px] border border-outline-variant bg-[#0a0a0e] p-2 shadow-[0_20px_36px_-12px_rgba(0,0,0,0.6)]">
+        <div class="flex gap-[5px] px-0.5 pb-[7px]" aria-hidden="true">
+          <i class="h-[7px] w-[7px] rounded-full bg-surface-highest"></i>
+          <i class="h-[7px] w-[7px] rounded-full bg-surface-highest"></i>
+          <i class="h-[7px] w-[7px] rounded-full bg-surface-highest"></i>
+        </div>
+        <Image
+          src={preview}
+          width={900}
+          alt="Ejemplo de landing page para un estudio de belleza: «Belleza que se siente como estar en casa», con botón Reservar por WhatsApp."
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1024px) 560px, 90vw"
+          class="block aspect-[16/10] h-auto w-full rounded-[3px] object-cover object-left-top"
+        />
+      </div>
+      <p class="mx-0.5 mb-0 mt-2.5 text-[13px] text-outline">
+        <b class="font-semibold text-on-surface-variant">Ejemplo:</b> landing para un estudio de belleza
+      </p>
+    </div>
+    <div class="chat-col ml-auto w-[min(262px,78%)] mt-3 lg:ml-0 lg:mt-[132px] lg:-ml-[100px] lg:w-auto">
+      <ChatMock />
+    </div>
+  </div>
+</figure>
+
+<style>
+  .steps {
+    counter-reset: s;
+  }
+  .step {
+    counter-increment: s;
+  }
+  .step::before {
+    content: counter(s);
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #7c3aed;
+    color: #ede0ff;
+    font: 700 13px/22px 'Space Grotesk Variable', 'Space Grotesk', sans-serif;
+    text-align: center;
+  }
+  .step:last-child {
+    border-color: #25d366;
+  }
+</style>

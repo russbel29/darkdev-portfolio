@@ -1,0 +1,46 @@
+---
+// Illustrative WhatsApp conversation. The colors imitate a third-party dark UI, they are not DarkDev tokens.
+---
+
+<div>
+  <div
+    class="phone relative z-[2] rounded-[30px] border border-outline-variant bg-[#0a0a0e] p-2 shadow-[0_28px_44px_-10px_rgba(0,0,0,0.75)]"
+    role="img"
+    aria-label="Conversación de ejemplo en WhatsApp. Un cliente nuevo escribe: «Hola, los encontré en Google. ¿Tienen lugar mañana por la tarde?». El negocio responde: «¡Hola! Sí, a las 5:00 pm. ¿Te la aparto?». Él contesta: «Sí, por favor»."
+  >
+    <div class="flex min-h-[400px] flex-col overflow-hidden rounded-[23px] bg-[#0b141a] text-[#e9edef]" aria-hidden="true">
+      <div class="flex items-center gap-2.5 bg-[#1f2c34] px-3 pb-2.5 pt-3.5">
+        <span class="grid h-8 w-8 place-items-center rounded-full bg-surface-highest font-heading text-sm font-bold text-on-surface">C</span>
+        <div>
+          <b class="block text-sm font-semibold leading-tight">Cliente nuevo</b>
+          <small class="text-xs text-[#9aa9b2]">en línea</small>
+        </div>
+      </div>
+      <div class="msgs flex flex-1 flex-col gap-1.5 px-2.5 py-3.5">
+        <div class="max-w-[84%] self-start rounded-[9px] rounded-tl-[2px] bg-[#202c33] px-[9px] pb-[5px] pt-[7px] text-[13.5px] leading-[1.35]">
+          Hola, los encontré en Google. ¿Tienen lugar mañana por la tarde?
+          <time class="mt-0.5 block text-right text-[11px] text-[#9aa9b2]">10:42</time>
+        </div>
+        <div class="max-w-[84%] self-end rounded-[9px] rounded-tr-[2px] bg-[#005c4b] px-[9px] pb-[5px] pt-[7px] text-[13.5px] leading-[1.35]">
+          ¡Hola! Sí, a las 5:00 pm. ¿Te la aparto?
+          <time class="mt-0.5 block text-right text-[11px] text-[#a9d4cc]">10:43 ✓✓</time>
+        </div>
+        <div class="max-w-[84%] self-start rounded-[9px] rounded-tl-[2px] bg-[#202c33] px-[9px] pb-[5px] pt-[7px] text-[13.5px] leading-[1.35]">
+          Sí, por favor.
+          <time class="mt-0.5 block text-right text-[11px] text-[#9aa9b2]">10:43</time>
+        </div>
+      </div>
+      <div class="flex gap-2 bg-[#1f2c34] p-2">
+        <span class="flex-1 rounded-[18px] bg-[#202c33] px-3 py-[7px] text-[13px] text-[#9aa9b2]">Escribe un mensaje</span>
+      </div>
+    </div>
+  </div>
+  <p class="mt-2.5 text-center text-[13px] text-outline">Conversación ilustrativa.</p>
+</div>
+
+<style>
+  .msgs {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+</style>
