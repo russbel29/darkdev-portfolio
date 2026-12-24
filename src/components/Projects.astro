@@ -10,6 +10,9 @@ const projects = [
     stack: ['Astro', 'Tailwind', 'SEO'],
     image: brigithPreview,
     link: 'https://brigith-perla-beauty.vercel.app/',
+    // Hidden until the client's landing is finished (real photos pending).
+    showLink: false,
+    real: true,
     badge: 'Cliente real',
   },
   {
@@ -20,6 +23,8 @@ const projects = [
     icon: 'restaurant',
     gradient: 'from-orange-950 to-red-900',
     link: null,
+    showLink: false,
+    real: false,
     badge: 'Concepto',
   },
   {
@@ -30,6 +35,8 @@ const projects = [
     icon: 'gavel',
     gradient: 'from-slate-900 to-zinc-800',
     link: null,
+    showLink: false,
+    real: false,
     badge: 'Concepto',
   },
 ];
@@ -74,7 +81,7 @@ const projects = [
             <span
               class:list={[
                 'absolute top-3 right-3 text-xs px-3 py-1 rounded-full backdrop-blur-sm font-medium',
-                project.link ? 'bg-secondary/90 text-surface-dim' : 'bg-surface/80 text-outline border border-outline-variant/30',
+                project.real ? 'bg-secondary/90 text-surface-dim' : 'bg-surface/80 text-outline border border-outline-variant/30',
               ]}
             >
               {project.badge}
@@ -98,7 +105,7 @@ const projects = [
             </div>
 
             <!-- Link al sitio -->
-            {project.link && (
+            {project.link && project.showLink && (
               <a
                 href={project.link}
                 target="_blank"

@@ -3,12 +3,13 @@
   "chosen": "03-resultado-primero.html",
   "handoffs": {
     "03-resultado-primero.html": {
-      "status": "in_progress",
+      "status": "implemented",
       "queued": false,
       "sentAt": "2026-12-24T05:33:54.025Z",
       "startedAt": "2026-12-24T05:33:57.327Z",
-      "implementedAt": null,
-      "note": "Implementando en Astro: Hero, Navbar y WhatsAppButton en la rama feat/hero-resultado."
+      "implementedAt": "2026-12-24T05:37:33.311Z",
+      "note": "Implementado en la rama feat/hero-resultado (2fb69ab): Hero.astro + hero/HeroStage, ChatMock, WhatsAppGlyph; botón flotante más chico y oculto sobre los CTAs en el celular.",
+      "previewUrl": "http://127.0.0.1:4321/"
     }
   }
 }
