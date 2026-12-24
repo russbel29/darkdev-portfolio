@@ -1,0 +1,28 @@
+{
+  "title": "Secciones DarkDev (después del hero)",
+  "brief": "Rediseño de las secciones debajo del hero 03 para que el sitio no parezca hecho con IA: Proyectos (1 a 3 reales + conceptos secundarios), Cómo trabajo, Inversión, Sobre mí y Contacto, más secciones nuevas: Para quién, beneficios concretos, FAQ y reseñas (solo reales, con estado vacío). Dos direcciones de página completa con estructura distinta y una tercera lámina con 4 opciones para «Cómo trabajo».",
+  "feature": "odd/tasks/site-redesign.md",
+  "artboards": [
+    {
+      "file": "01-editorial-con-ritmo.html",
+      "title": "Editorial con ritmo",
+      "tradeoff": "Ritmo muy variado (casos asimétricos, índice tipográfico, números grandes, escalones en zigzag, columnas sin cajas): se siente hecho a mano y casi no usa tarjetas; pero es largo, depende de buena tipografía y el trabajo real queda como un solo caso destacado.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-prueba-y-proceso.html",
+      "title": "Prueba y proceso",
+      "tradeoff": "Prueba y recorrido del cliente como columna vertebral (expediente con estado real, proceso con riel fijo y pagos marcados, tabla comparativa de precios, giros con pestañas): más útil para decidir y comparar; usa más contenedores y más interacción, y el riel fijo cuesta más en móvil.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-como-trabajo-opciones.html",
+      "title": "Cómo trabajo: 4 opciones",
+      "tradeoff": "Cuatro estructuras para la misma sección (A línea de tiempo por días, B sticky con artefactos, C chat de WhatsApp, D tú/yo) para elegir; cada una integra el paquete Express de 48 h sin banner en degradado, pero comparar cuatro a la vez no sustituye probar la elegida en la página completa.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
