@@ -1,0 +1,32 @@
+# DarkDev site redesign (pre-launch)
+
+Redesign every section so the site stops looking like an AI template, and add the missing sections, on branch `feat/hero-resultado`; publish everything together before the mid-January 2027 launch.
+The user approves every push and merge. Design directions live in `design/`; the chosen hero is `design/hero-redesign/03-resultado-primero.html`.
+
+## Specs
+
+- S1 Not AI-looking. User: "no quiero que se vea como algo creado con IA como se ve en muchas partes". Drop gradient text, glow blobs, faint grid, glassmorphism and repeated centered 3-card grids; use real work, a human voice and varied section rhythm.
+- S2 Hero. User chose artboard 03 "Resultado primero" (implemented, 2fb69ab).
+- S3 Large screens. User: "no es responsive, tengo que poner el zoom al 175% del navegador para que se vea bien si solo lo traigo al 100% se con demasiado espacio en negro" (fixed, ab0a06a).
+- S4 Truthful portfolio. User: "lo de Brigith & Perla es una landing para mi hermana y esposa para un negocio de ellas, pero es de Perú, le falta modificar ciertas cosas y arreglarlas, agregar sus fotos etc, está incompleta pero si es de un cliente real". Live link hidden until finished (user choice "Ocultarlo hasta terminarla").
+- S5 Ship together. User choice: "Juntarlo con todo el rediseño".
+- S6 Missing sections proposed and accepted as direction: testimonials (only real ones), "para quién / rubros", FAQ, concrete benefits.
+- S7 Upcoming real projects. User: "mis proximos 2 clientes quiero que sean el ingeniero y un arquitecto que es el esposo de mi cuñada.. con ellos puedo conseguir algo de influencia y reseñas reales en mi sitio web.. mas por el ingeniero que tiene un canal de youtube con Maria vision".
+
+## Tasks
+
+- [x] T1 — S2 — worker — implement hero 03 — 2fb69ab
+- [x] T2 — S3 — inline — scale layout on large screens — ab0a06a
+- [x] T3 — S4 — inline — "Proyecto real" caption and hidden live link — 9268cab
+- [ ] T4 — S1, S6 — worker — design directions for the remaining sections and new sections, consistent with hero 03
+- [ ] T5 — S1, S6 — worker — implement the chosen section designs
+- [ ] T6 — S7 — blocked — replace concept cards with the engineer's and architect's projects and real testimonials (waits for those projects)
+- [ ] T7 — S5 — user — push, PR and merge before launch
+
+## Log
+
+- L1 (user): "primero arranquemos lo visual, el hero, como mencionas, aparte de eso, que mas se puede mejorar en el diseño para que sea aun mas llamativo, no quiero que se vea como algo creado con IA como se ve en muchas partes"
+- L2 (design): `design/hero-redesign/` with 01-producto-al-frente, 02-editorial-humano, 03-resultado-primero; chosen artboard 03 (handed off and implemented); 01 and 02 are alternatives. System board `design/system.md`/`design/system.html` synced from tailwind.config.mjs.
+- L3 (user): "no es responsive, tengo que poner el zoom al 175% del navegador para que se vea bien si solo lo traigo al 100% se con demasiado espacio en negro" — reproduced at 2560x1440 (content capped at 1280px); fixed with root font-size min(100vw/90, 28px) from 1440px and hero px->rem; verified screenshots at 2560/1920/1440/390.
+- L4 (user): "lo de Brigith & Perla es una landing para mi hermana y esposa para un negocio de ellas, pero es de Perú, le falta modificar ciertas cosas y arreglarlas, agregar sus fotos etc, está incompleta pero si es de un cliente real, mis proximos 2 clientes quiero que sean el ingeniero y un arquitecto que es el esposo de mi cuñada.. con ellos puedo conseguir algo de influencia y reseñas reales en mi sitio web.. mas por el ingeniero que tiene un canal de youtube con Maria vision..., entonces ya cuando eso pase y podamos lanzar ahora si la web terminada al 100% a mediados de enero cuando obtenga toda mi documentacion, le damos con todo a esto"
+- L5 (user choices): hero "Juntarlo con todo el rediseño"; Brigith & Perla link "Ocultarlo hasta terminarla".
