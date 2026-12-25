@@ -4,53 +4,41 @@ import russbel from '../assets/russbel.jpg';
 const skills = ['HTML / CSS / JS', 'React & Tailwind', 'Inteligencia Artificial', 'UI/UX Design'];
 ---
 
-<section id="sobre-mi" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row gap-12 md:gap-16 items-center">
-      <!-- Photo -->
-      <div data-reveal class="w-full md:w-5/12 shrink-0">
-        <div class="aspect-square rounded-2xl glass-card neon-glow overflow-hidden border border-primary-container/20 grayscale hover:grayscale-0 transition-all duration-700">
-          <Image
-            src={russbel}
-            alt="Russbel Celis — DarkDev"
-            width={200}
-            height={250}
-            class="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
+<section id="sobre-mi" class="scroll-mt-16 py-16 md:py-24 lg:py-28" aria-labelledby="sobre-mi-titulo">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[4fr_7fr] md:gap-20 lg:px-8">
+    <!-- Photo: source is 200x250; px (not rem) on purpose so it never renders larger than the source on big screens -->
+    <figure data-reveal class="m-0 w-[200px] md:justify-self-start md:-rotate-[1.5deg] motion-reduce:rotate-0">
+      <Image
+        src={russbel}
+        alt="Russbel Celis, DarkDev"
+        width={200}
+        height={250}
+        class="block aspect-[4/5] h-auto w-full rounded object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="mt-2 text-[0.8125rem] text-outline">Russbel «Dark» Celis · Guadalajara</figcaption>
+    </figure>
 
-      <!-- Text -->
-      <div data-reveal class="w-full md:w-7/12">
-        <h2 class="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-6">
-          Hola, soy Dark 👋
-        </h2>
-        <p class="text-on-surface-variant leading-relaxed mb-8 text-lg">
-          Soy Russbel, desarrollador web en Guadalajara enfocado en una
-          sola cosa: crear landing pages que hacen crecer negocios
-          reales. Combino código con herramientas de IA para entregar
-          páginas rápidas, bonitas y que convierten, sin los tiempos
-          ni precios de una agencia.
-        </p>
-
-        <!-- Skill badges -->
-        <div class="flex flex-wrap gap-3 mb-8">
-          {skills.map((skill) => (
-            <span class="bg-surface-container border border-outline-variant/20 text-on-surface-variant text-sm px-4 py-2 rounded-lg">
-              {skill}
-            </span>
-          ))}
-        </div>
-
-        <a
-          href="#contacto"
-          class="text-primary hover:text-primary/80 font-medium transition-colors inline-flex items-center gap-1"
-        >
-          Hablemos de tu idea &rarr;
-        </a>
-      </div>
+    <div data-reveal>
+      <p class="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">Sobre mí</p>
+      <h2 id="sobre-mi-titulo" class="text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+        Hola, soy Dark 👋
+      </h2>
+      <p class="my-6 max-w-[36rem] text-xl leading-relaxed text-on-surface-variant">
+        Soy Russbel, desarrollador web en Guadalajara enfocado en una
+        sola cosa: crear landing pages que hacen crecer negocios
+        reales. Combino código con herramientas de IA para entregar
+        páginas rápidas, bonitas y que convierten, sin los tiempos
+        ni precios de una agencia.
+      </p>
+      <p class="mb-6 text-[0.9375rem] text-outline">{skills.join(' · ')}</p>
+      <a
+        href="#contacto"
+        class="inline-flex min-h-[2.75rem] items-center font-medium text-primary transition-colors duration-300 hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
+      >
+        Hablemos de tu idea &rarr;
+      </a>
     </div>
   </div>
 </section>

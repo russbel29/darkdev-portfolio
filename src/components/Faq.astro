@@ -1,0 +1,71 @@
+---
+interface Props {
+  waLink: string;
+}
+
+const { waLink } = Astro.props;
+
+// Solo datos que ya existen en el sitio; lo desconocido se responde con "pregúntame".
+const faqs = [
+  {
+    q: '¿Necesito comprar un dominio?',
+    a: 'El dominio propio no está incluido en los planes: lo compras a tu nombre y así siempre es tuyo. En los planes Crecimiento y Pro lo conecto a tu página. Si tu plan es Presencia, pregúntame por WhatsApp.',
+  },
+  {
+    q: '¿Y el hosting, quién lo paga?',
+    a: 'Con el mantenimiento mensual ($450 MXN/mes) yo gestiono tu dominio y tu hosting, además de cambios menores y respaldos. Cómo queda sin mantenimiento lo vemos antes de empezar: pregúntame por WhatsApp.',
+  },
+  {
+    q: '¿Puedo editar mi página yo mismo?',
+    a: 'Al entregar te mando un video Loom que explica cómo gestionar tu web. Los cambios menores van incluidos en el mantenimiento mensual. Si quieres editar tú, dímelo antes de empezar.',
+  },
+  {
+    q: '¿Cuánto tarda?',
+    a: 'El plan Presencia se entrega en 5 días. Si es urgente, existe el paquete Express en 48 horas. Para los otros planes el plazo lo acordamos en el brief.',
+  },
+  {
+    q: '¿Cómo se paga?',
+    a: '50% de anticipo y 50% al entregar. Los precios están en pesos mexicanos (MXN) con IVA incluido. La forma de pago la coordinamos por WhatsApp: pregúntame.',
+  },
+  {
+    q: '¿Das factura?',
+    a: 'Facturación: pregúntame.',
+  },
+  {
+    q: '¿Y si quiero cambiar algo del diseño?',
+    a: 'Cada plan incluye revisiones: 2 en Presencia, 3 en Crecimiento y 5 en Pro.',
+  },
+];
+---
+
+<section id="preguntas" class="scroll-mt-16 bg-surface-low py-16 md:py-24 lg:py-28" aria-labelledby="preguntas-titulo">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:px-8">
+    <div class="lg:sticky lg:top-24 lg:self-start">
+      <p class="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">Preguntas frecuentes</p>
+      <h2 id="preguntas-titulo" class="mb-5 text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+        Lo que casi todos preguntan antes de empezar.
+      </h2>
+      <p class="max-w-[36rem] text-lg leading-relaxed text-on-surface-variant">
+        ¿Otra duda?
+        <a href={waLink} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4 hover:text-on-surface">
+          Escríbeme por WhatsApp
+        </a>
+        y te respondo.
+      </p>
+    </div>
+
+    <div class="min-w-0">
+      {
+        faqs.map((item, i) => (
+          <details class="group border-t border-outline-variant last:border-b" open={i === 0}>
+            <summary class="flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-4 py-5 font-heading text-[1.1875rem] font-semibold leading-[1.3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <span aria-hidden="true" class="flex-none font-body text-[1.75rem] font-normal leading-none text-primary before:content-['+'] group-open:before:content-['–']" />
+            </summary>
+            <p class="max-w-[38rem] pb-6 leading-relaxed text-on-surface-variant">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

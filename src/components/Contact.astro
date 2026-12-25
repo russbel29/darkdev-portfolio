@@ -11,142 +11,97 @@ interface Props {
 const { waLink, whatsappDisplay, location } = Astro.props;
 ---
 
-<section id="contacto" class="py-24 bg-surface-dim">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid md:grid-cols-2 gap-12 md:gap-16">
-      <!-- Left: Info -->
-      <div data-reveal>
-        <h2 class="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-6">
-          ¿Listo para tener tu landing?
-        </h2>
-        <p class="text-on-surface-variant text-lg leading-relaxed mb-10">
-          Cuéntame tu proyecto. Respondo en menos de 24 horas.
-        </p>
+<section id="contacto" class="scroll-mt-16 bg-surface-dim py-16 md:py-24 lg:py-28" aria-labelledby="contacto-titulo">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-20 lg:px-8">
+    <!-- Left: Info -->
+    <div data-reveal>
+      <p class="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">Contacto</p>
+      <h2 id="contacto-titulo" class="text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+        ¿Listo para tener tu landing?
+      </h2>
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Escribir por WhatsApp al ${whatsappDisplay}`}
+        class="mb-2 mt-8 block min-h-[2.75rem] py-2 font-heading text-[clamp(1.75rem,4.2vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] transition-colors duration-300 hover:text-whatsapp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
+      >
+        {whatsappDisplay}
+      </a>
+      <p class="max-w-[36rem] text-lg leading-relaxed text-on-surface-variant">
+        Cuéntame tu proyecto. Respondo en menos de 24 horas.
+      </p>
 
-        <div class="space-y-6">
-          <!-- WhatsApp -->
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
-              <Icon name="chat" class="text-primary" />
-            </div>
-            <div>
-              <p class="text-sm text-outline mb-0.5">WhatsApp</p>
-              <a href={waLink} target="_blank" rel="noopener noreferrer" class="text-on-surface hover:text-primary transition-colors">
-                {whatsappDisplay}
-              </a>
-            </div>
-          </div>
-
-          <!-- Location -->
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
-              <Icon name="location_on" class="text-primary" />
-            </div>
-            <div>
-              <p class="text-sm text-outline mb-0.5">Ubicación</p>
-              <p class="text-on-surface">{location}</p>
-            </div>
-          </div>
-
-          <!-- Schedule -->
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
-              <Icon name="schedule" class="text-primary" />
-            </div>
-            <div>
-              <p class="text-sm text-outline mb-0.5">Disponibilidad</p>
-              <p class="text-on-surface">Lun–Sáb, 9am–8pm</p>
-            </div>
-          </div>
+      <dl class="mt-8 grid gap-4">
+        <div>
+          <dt class="text-sm text-outline">Ubicación</dt>
+          <dd class="text-on-surface">{location}</dd>
         </div>
-      </div>
+        <div>
+          <dt class="text-sm text-outline">Disponibilidad</dt>
+          <dd class="text-on-surface">Lun–Sáb, 9am–8pm</dd>
+        </div>
+      </dl>
+    </div>
 
-      <!-- Right: Form -->
-      <div data-reveal>
-        <form
-          id="contact-form"
-          action="https://api.web3forms.com/submit"
-          method="POST"
-          class="glass-card p-8 md:p-10 rounded-2xl space-y-6"
+    <!-- Right: Form -->
+    <div data-reveal>
+      <form
+        id="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        class="grid gap-5 rounded-lg border border-outline-variant bg-surface-container p-6 sm:p-8"
+      >
+        <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+        <input type="hidden" name="subject" value="Nuevo mensaje desde DarkDev" />
+        <input type="hidden" name="from_name" value="DarkDev Web" />
+        <!-- Honeypot: bots fill it, humans never see it -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+        <div>
+          <label for="name" class="mb-1.5 block text-sm text-on-surface-variant">Nombre Completo</label>
+          <input type="text" id="name" name="name" required class="w-full min-h-[2.75rem] rounded-lg border border-outline bg-surface px-4 py-3 text-base text-on-surface placeholder-outline focus:border-primary focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary" placeholder="Tu nombre" />
+        </div>
+
+        <div>
+          <label for="email" class="mb-1.5 block text-sm text-on-surface-variant">Email</label>
+          <input type="email" id="email" name="email" required class="w-full min-h-[2.75rem] rounded-lg border border-outline bg-surface px-4 py-3 text-base text-on-surface placeholder-outline focus:border-primary focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary" placeholder="tu@email.com" />
+        </div>
+
+        <div>
+          <label for="business" class="mb-1.5 block text-sm text-on-surface-variant">Tu Negocio / Proyecto</label>
+          <input type="text" id="business" name="business" class="w-full min-h-[2.75rem] rounded-lg border border-outline bg-surface px-4 py-3 text-base text-on-surface placeholder-outline focus:border-primary focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary" placeholder="Nombre de tu negocio" />
+        </div>
+
+        <div>
+          <label for="message" class="mb-1.5 block text-sm text-on-surface-variant">Mensaje</label>
+          <textarea id="message" name="message" rows="4" required class="w-full min-h-[2.75rem] rounded-lg border border-outline bg-surface px-4 py-3 text-base text-on-surface placeholder-outline focus:border-primary focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary resize-y" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+        </div>
+
+        <label class="flex items-start gap-3 text-sm text-on-surface-variant">
+          <input
+            type="checkbox"
+            name="privacy_consent"
+            value="Acepto el Aviso de Privacidad"
+            required
+            class="mt-0.5 h-5 w-5 shrink-0 accent-primary-container"
+          />
+          <span>
+            Acepto el <a href="/aviso-de-privacidad" class="text-primary underline underline-offset-2" target="_blank">Aviso de Privacidad</a>
+            y el uso de mis datos para responder mi solicitud.
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          id="submit-btn"
+          class="inline-flex min-h-[2.75rem] w-full items-center justify-center rounded-lg bg-primary-container px-6 py-3 font-medium text-on-primary-container transition-[filter] duration-300 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60"
         >
-          <input type="hidden" name="access_key" value={SITE.web3formsKey} />
-          <input type="hidden" name="subject" value="Nuevo mensaje desde DarkDev" />
-          <input type="hidden" name="from_name" value="DarkDev Web" />
-          <!-- Honeypot: bots fill it, humans never see it -->
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+          Enviar mensaje
+        </button>
 
-          <div>
-            <label for="name" class="block text-sm text-on-surface-variant mb-2">Nombre Completo</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              class="w-full bg-surface-container border border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder-outline text-sm focus:outline-none focus:border-primary-container transition-colors"
-              placeholder="Tu nombre"
-            />
-          </div>
-
-          <div>
-            <label for="email" class="block text-sm text-on-surface-variant mb-2">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="w-full bg-surface-container border border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder-outline text-sm focus:outline-none focus:border-primary-container transition-colors"
-              placeholder="tu@email.com"
-            />
-          </div>
-
-          <div>
-            <label for="business" class="block text-sm text-on-surface-variant mb-2">Tu Negocio / Proyecto</label>
-            <input
-              type="text"
-              id="business"
-              name="business"
-              class="w-full bg-surface-container border border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder-outline text-sm focus:outline-none focus:border-primary-container transition-colors"
-              placeholder="Nombre de tu negocio"
-            />
-          </div>
-
-          <div>
-            <label for="message" class="block text-sm text-on-surface-variant mb-2">Mensaje</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="4"
-              required
-              class="w-full bg-surface-container border border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder-outline text-sm focus:outline-none focus:border-primary-container transition-colors resize-none"
-              placeholder="Cuéntame sobre tu proyecto..."
-            ></textarea>
-          </div>
-
-          <label class="flex items-start gap-3 text-sm text-on-surface-variant">
-            <input
-              type="checkbox"
-              name="privacy_consent"
-              value="Acepto el Aviso de Privacidad"
-              required
-              class="mt-1 h-4 w-4 shrink-0 accent-primary-container"
-            />
-            <span>
-              Acepto el <a href="/aviso-de-privacidad" class="text-secondary underline" target="_blank">Aviso de Privacidad</a>
-              y el uso de mis datos para responder mi solicitud.
-            </span>
-          </label>
-
-          <button
-            type="submit"
-            id="submit-btn"
-            class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-medium hover:brightness-110 transition-all text-sm disabled:opacity-60 disabled:cursor-wait"
-          >
-            Enviar mensaje
-          </button>
-
-          <p id="form-status" role="status" aria-live="polite" class="hidden text-center text-sm py-3"></p>
-        </form>
-      </div>
+        <p id="form-status" role="status" aria-live="polite" class="hidden py-3 text-center text-sm"></p>
+      </form>
     </div>
   </div>
 </section>
