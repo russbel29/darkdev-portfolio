@@ -18,8 +18,9 @@ The user approves every push and merge. Design directions live in `design/`; the
 - [x] T1 — S2 — worker — implement hero 03 — 2fb69ab
 - [x] T2 — S3 — inline — scale layout on large screens — ab0a06a
 - [x] T3 — S4 — inline — "Proyecto real" caption and hidden live link — 9268cab
-- [ ] T4 — S1, S6 — worker — design directions for the remaining sections and new sections, consistent with hero 03
-- [ ] T5 — S1, S6 — worker — implement the chosen section designs
+- [x] T4 — S1, S6 — worker — design directions for the remaining sections and new sections, consistent with hero 03 — 8617d55
+- [ ] T5a — S1, S6 — worker — implement "Cómo trabajo" option B (sticky con artefactos) from design/sections-redesign/03-como-trabajo-opciones.html
+- [ ] T5b — S1, S6 — worker — implement the remaining sections from the chosen direction (01 or 02, pending user choice)
 - [ ] T6 — S7 — blocked — replace concept cards with the engineer's and architect's projects and real testimonials (waits for those projects)
 - [ ] T7 — S5 — user — push, PR and merge before launch
 
@@ -32,3 +33,4 @@ The user approves every push and merge. Design directions live in `design/`; the
 - L5 (user choices): hero "Juntarlo con todo el rediseño"; Brigith & Perla link "Ocultarlo hasta terminarla".
 - L6 (design): `design/sections-redesign/` with 01-editorial-con-ritmo and 02-prueba-y-proceso (full-page directions below the hero, incl. new sections: para quién, beneficios, FAQ, reseñas con estado vacío) and 03-como-trabajo-opciones (4 options for "Cómo trabajo": A línea de tiempo por días, B sticky con artefactos, C chat de WhatsApp, D tú/yo, requested by user: "tabmien tenemos que rediseñar la seccion "Cómo trabajo" dame opciones"); pending user choice; none handed off.
 - L7 (user choices): direction "Quiero verlas primero" (pending, user reviews on canvas); "Cómo trabajo" = "B Sticky con material real"; Pro delivery "No, se acuerda en el brief"; upcoming projects stay generic: "Todavía no, genéricos".
+- L8 (user): "continuamos trabajando" — no canvas comments yet and no direction chosen; parent starts T5a (option B is direction-independent) while T5b waits for the choice.
