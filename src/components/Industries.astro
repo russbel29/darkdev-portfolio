@@ -1,0 +1,42 @@
+---
+const industries = [
+  { name: 'Estéticas y salones', text: 'Galería de trabajos, servicios y reserva directa por WhatsApp.' },
+  { name: 'Consultorios dentales y médicos', text: 'Horarios, ubicación, especialidades y un botón para pedir cita.' },
+  { name: 'Restaurantes y cafeterías', text: 'Menú a la vista, horarios, mapa y reservas o pedidos por WhatsApp.' },
+  { name: 'Gimnasios y entrenadores', text: 'Planes, horarios de clase y contacto directo para una clase de prueba.' },
+  { name: 'Despachos y profesionistas', text: 'Quién eres, qué resuelves y cómo agendar una primera consulta.' },
+  { name: 'Creadores de contenido', text: 'Tu canal, tu contenido y cómo contactarte, en una sola página.' },
+];
+---
+
+<section id="para-quien" class="scroll-mt-16 bg-surface-low py-[4.5rem] lg:py-28" aria-labelledby="para-quien-titulo">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:px-8">
+    <div class="lg:sticky lg:top-24 lg:self-start">
+      <p class="mb-4 flex items-baseline gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
+        <span class="text-primary">02</span> Para quién
+      </p>
+      <h2 id="para-quien-titulo" class="mb-5 text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+        Para negocios que viven de que los encuentren y les escriban.
+      </h2>
+      <p class="max-w-[36rem] text-[1.125rem] leading-relaxed text-on-surface-variant">
+        Si tus clientes te buscan en Google y te preguntan por WhatsApp, una landing clara te ahorra explicar lo mismo cada día.
+      </p>
+    </div>
+    <div class="min-w-0">
+      <ol class="list-none p-0">
+        {industries.map((item, i) => (
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 border-t border-outline-variant py-5 last:border-b">
+            <span class="pt-2 font-heading text-[0.9375rem] font-medium text-primary">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="font-heading text-[clamp(1.5rem,3vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{item.name}</h3>
+            <p class="col-start-2 max-w-[32rem] text-on-surface-variant">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-on-surface-variant">
+        ¿Tu giro no aparece?
+        <a href="#contacto" class="text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary">Cuéntame qué haces</a>
+        y te digo si una landing te sirve.
+      </p>
+    </div>
+  </div>
+</section>
