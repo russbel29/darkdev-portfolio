@@ -20,9 +20,9 @@ The user approves every push and merge. Design directions live in `design/`; the
 - [x] T3 — S4 — inline — "Proyecto real" caption and hidden live link — 9268cab
 - [x] T4 — S1, S6 — worker — design directions for the remaining sections and new sections, consistent with hero 03 — 8617d55
 - [x] T5a — S1, S6 — worker — implement "Cómo trabajo" option B (sticky con artefactos) from design/sections-redesign/03-como-trabajo-opciones.html — 63cfda4
-- [ ] T5b — S1, S6 — worker A — Projects, Para quién (Industries), Beneficios from direction 01
-- [ ] T5c — S1, S6 — worker B — Inversión (Pricing), Reseñas (Testimonials, empty state), Sobre mí (About), Preguntas (FAQ), Contacto + Footer from direction 01
-- [ ] T5d — S1, S6 — inline — wire new sections into src/pages/index.astro in direction 01 order and verify the whole page
+- [x] T5b — S1, S6 — worker A — Projects, Para quién (Industries), Beneficios from direction 01 — 25e695c
+- [x] T5c — S1, S6 — worker B — Inversión (Pricing), Reseñas (Testimonials, empty state), Sobre mí (About), Preguntas (FAQ), Contacto + Footer from direction 01 — b8b0133
+- [x] T5d — S1, S6 — inline — wire new sections into src/pages/index.astro in direction 01 order and verify the whole page — b5fc307
 - [ ] T6 — S7 — blocked — replace concept cards with the engineer's and architect's projects and real testimonials (waits for those projects)
 - [ ] T7 — S5 — user — push, PR and merge before launch
 
@@ -37,3 +37,4 @@ The user approves every push and merge. Design directions live in `design/`; the
 - L7 (user choices): direction "Quiero verlas primero" (pending, user reviews on canvas); "Cómo trabajo" = "B Sticky con material real"; Pro delivery "No, se acuerda en el brief"; upcoming projects stay generic: "Todavía no, genéricos".
 - L8 (user): "continuamos trabajando" — no canvas comments yet and no direction chosen; parent starts T5a (option B is direction-independent) while T5b waits for the choice.
 - L9 (user): direction "01 Editorial con ritmo". Order (from the artboard): Proyectos → Para quién → Beneficios → Cómo trabajo (option B, already built) → Inversión → Reseñas → Sobre mí → Preguntas → Contacto. T5a done (63cfda4).
+- L10 (evidence): full page built (3 pages) with sections in direction 01 order (ids proyectos, para-quien, beneficios, proceso, precios, resenas, sobre-mi, preguntas, contacto); headless Chrome full-page captures at 1440/390/2560 show no horizontal overflow (scrollWidth = viewport); contact form script identical to HEAD. Pending: user visual review; About photo is 200x250 (needs >= 800x800).
