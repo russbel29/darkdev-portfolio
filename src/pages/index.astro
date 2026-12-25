@@ -3,9 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
+import Industries from '../components/Industries.astro';
+import Benefits from '../components/Benefits.astro';
 import Process from '../components/Process.astro';
 import Pricing from '../components/Pricing.astro';
+import Testimonials from '../components/Testimonials.astro';
 import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
@@ -43,9 +47,13 @@ const jsonLd = {
   <Navbar brand={SITE.brand} waLink={SITE.waLink} />
   <Hero waLink={SITE.waLink} />
   <Projects />
+  <Industries />
+  <Benefits />
   <Process waLink={SITE.waLink} />
   <Pricing waLink={SITE.waLink} />
+  <Testimonials />
   <About />
+  <Faq waLink={SITE.waLink} />
   <Contact
     waLink={SITE.waLink}
     whatsappDisplay={SITE.whatsappDisplay}
