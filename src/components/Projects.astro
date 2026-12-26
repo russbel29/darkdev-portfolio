@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import brigithPreview from '../assets/brigith-perla-preview.png';
+import divinasPreview from '../assets/divinas-lux-preview.png';
 import Icon from './Icon.astro';
 
 // Data-driven: add a real project to `projects` (real: true) and it is featured;
@@ -8,22 +8,21 @@ import Icon from './Icon.astro';
 // Upcoming real projects stay out of the page until they exist.
 const projects = [
   {
-    title: 'Brigith & Perla Beauty House',
-    status: 'Proyecto real · en construcción',
+    title: 'Divinas Lux',
+    status: 'Cliente real',
     description:
-      'Landing page elegante para estudio de belleza en San Juan de Lurigancho. Diseño cálido, sección de servicios, galería de trabajos y reserva directa por WhatsApp.',
+      'Landing page para un salón y spa en San Juan de Lurigancho, Lima. Incluye servicios, galería de trabajos con fotos reales, ubicación, preguntas frecuentes y reserva directa por WhatsApp.',
     details: [
-      ['Cliente', 'Negocio familiar en Lima, Perú'],
-      ['Giro', 'Belleza'],
-      ['Estado', 'Faltan sus fotos y algunos ajustes'],
-      ['Sitio en vivo', 'Se publica al terminarlo'],
+      ['Cliente', 'Negocio familiar en San Juan de Lurigancho, Lima, Perú'],
+      ['Giro', 'Salón y spa: manicure, pedicure, cabello, cejas y pestañas'],
+      ['Estado', 'En línea, con fotos y datos reales'],
+      ['Sitio en vivo', 'divinaslux.vercel.app'],
       ['Stack', 'Astro, Tailwind, SEO'],
     ],
-    image: brigithPreview,
-    caption: 'Captura de la landing en desarrollo.',
-    link: 'https://brigith-perla-beauty.vercel.app/',
-    // Hidden until the client's landing is finished (real photos pending).
-    showLink: false,
+    image: divinasPreview,
+    caption: 'Captura de la landing en línea.',
+    link: 'https://divinaslux.vercel.app/',
+    showLink: true,
     real: true,
   },
   {
@@ -55,7 +54,7 @@ const concepts = projects.filter((p) => !p.real);
       Trabajo real, tal como está hoy.
     </h2>
     <p class="mb-12 max-w-[36rem] text-[1.125rem] leading-relaxed text-on-surface-variant">
-      Un proyecto real en construcción y propuestas de concepto que muestran mi estilo. Lo que es concepto, lo marco como concepto.
+      Un proyecto real y propuestas de concepto que muestran mi estilo. Lo que es concepto, lo marco como concepto.
     </p>
 
     {real.map((project, i) => (
