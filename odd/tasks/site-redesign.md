@@ -13,6 +13,8 @@ The user approves every push and merge. Design directions live in `design/`; the
 - S6 Missing sections proposed and accepted as direction: testimonials (only real ones), "para quién / rubros", FAQ, concrete benefits.
 - S7 Upcoming real projects. User: "mis proximos 2 clientes quiero que sean el ingeniero y un arquitecto que es el esposo de mi cuñada.. con ellos puedo conseguir algo de influencia y reseñas reales en mi sitio web.. mas por el ingeniero que tiene un canal de youtube con Maria vision".
 
+- S8 Divinas Lux. User: "ahora si, ya esta actualizado brigith y perla, cambió todo a divinas lux  https://divinaslux.vercel.app/ este si es un cliente real, con datos y fotos reales pero es de Perú, todavia me falta acordad con el ingeniero y el arquitecto".
+
 ## Tasks
 
 - [x] T1 — S2 — worker — implement hero 03 — 2fb69ab
@@ -23,6 +25,7 @@ The user approves every push and merge. Design directions live in `design/`; the
 - [x] T5b — S1, S6 — worker A — Projects, Para quién (Industries), Beneficios from direction 01 — 25e695c
 - [x] T5c — S1, S6 — worker B — Inversión (Pricing), Reseñas (Testimonials, empty state), Sobre mí (About), Preguntas (FAQ), Contacto + Footer from direction 01 — b8b0133
 - [x] T5d — S1, S6 — inline — wire new sections into src/pages/index.astro in direction 01 order and verify the whole page — b5fc307
+- [ ] T8 — S8 — worker — rename Brigith & Perla to Divinas Lux everywhere, new live screenshot, enable live link
 - [ ] T6 — S7 — blocked — replace concept cards with the engineer's and architect's projects and real testimonials (waits for those projects)
 - [ ] T7 — S5 — user — push, PR and merge before launch
 
@@ -38,3 +41,4 @@ The user approves every push and merge. Design directions live in `design/`; the
 - L8 (user): "continuamos trabajando" — no canvas comments yet and no direction chosen; parent starts T5a (option B is direction-independent) while T5b waits for the choice.
 - L9 (user): direction "01 Editorial con ritmo". Order (from the artboard): Proyectos → Para quién → Beneficios → Cómo trabajo (option B, already built) → Inversión → Reseñas → Sobre mí → Preguntas → Contacto. T5a done (63cfda4).
 - L10 (evidence): full page built (3 pages) with sections in direction 01 order (ids proyectos, para-quien, beneficios, proceso, precios, resenas, sobre-mi, preguntas, contacto); headless Chrome full-page captures at 1440/390/2560 show no horizontal overflow (scrollWidth = viewport); contact form script identical to HEAD. Pending: user visual review; About photo is 200x250 (needs >= 800x800).
+- L11 (user): "ahora si, ya esta actualizado brigith y perla, cambió todo a divinas lux  https://divinaslux.vercel.app/ este si es un cliente real, con datos y fotos reales pero es de Perú, todavia me falta acordad con el ingeniero y el arquitecto"
