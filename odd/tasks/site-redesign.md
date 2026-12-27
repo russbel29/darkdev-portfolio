@@ -15,6 +15,8 @@ The user approves every push and merge. Design directions live in `design/`; the
 
 - S8 Divinas Lux. User: "ahora si, ya esta actualizado brigith y perla, cambió todo a divinas lux  https://divinaslux.vercel.app/ este si es un cliente real, con datos y fotos reales pero es de Perú, todavia me falta acordad con el ingeniero y el arquitecto".
 
+- S9 Logos. User: "en la raiz proyecto, donde esta darkdev-portfolio, tengo una carpeta con mis logos, dirigete ahi, usa los logos en lo que hagan falta, y en vez de poner una foto mia en la parte sobre mi, cambiala por un logo, luego haces pr para aporbar los cambios y actualizar en vercel". Kit: ../logo-darkdev/DarkDev_Kit (production files in vectores/).
+
 ## Tasks
 
 - [x] T1 — S2 — worker — implement hero 03 — 2fb69ab
@@ -26,6 +28,8 @@ The user approves every push and merge. Design directions live in `design/`; the
 - [x] T5c — S1, S6 — worker B — Inversión (Pricing), Reseñas (Testimonials, empty state), Sobre mí (About), Preguntas (FAQ), Contacto + Footer from direction 01 — b8b0133
 - [x] T5d — S1, S6 — inline — wire new sections into src/pages/index.astro in direction 01 order and verify the whole page — b5fc307
 - [x] T8 — S8 — worker — rename Brigith & Perla to Divinas Lux everywhere, new live screenshot, enable live link — 7f424ff
+- [ ] T9 — S9 — worker — brand logos in navbar, footer, About (replaces photo), favicons, og-image, JSON-LD logo
+- [ ] T10 — S9 — parent — push branch and open PR (user approves merge)
 - [ ] T6 — S7 — blocked — replace concept cards with the engineer's and architect's projects and real testimonials (waits for those projects)
 - [ ] T7 — S5 — user — push, PR and merge before launch
 
@@ -43,3 +47,4 @@ The user approves every push and merge. Design directions live in `design/`; the
 - L10 (evidence): full page built (3 pages) with sections in direction 01 order (ids proyectos, para-quien, beneficios, proceso, precios, resenas, sobre-mi, preguntas, contacto); headless Chrome full-page captures at 1440/390/2560 show no horizontal overflow (scrollWidth = viewport); contact form script identical to HEAD. Pending: user visual review; About photo is 200x250 (needs >= 800x800).
 - L11 (user): "ahora si, ya esta actualizado brigith y perla, cambió todo a divinas lux  https://divinaslux.vercel.app/ este si es un cliente real, con datos y fotos reales pero es de Perú, todavia me falta acordad con el ingeniero y el arquitecto"
 - L12 (evidence): Divinas Lux facts from the live site (Salón · Spa, San Juan de Lurigancho, Lima; headline "Haz brillar tu lado más divino."); new screenshot src/assets/divinas-lux-preview.png; live link enabled; hero search chip set to "salón y spa cerca de mí" (parent, to avoid a Lima reference in the Guadalajara hero). Stack line keeps "Astro, Tailwind, SEO": Tailwind not confirmed on the live site.
+- L13 (user): "en la raiz proyecto, donde esta darkdev-portfolio, tengo una carpeta con mis logos, dirigete ahi, usa los logos en lo que hagan falta, y en vez de poner una foto mia en la parte sobre mi, cambiala por un logo, luego haces pr para aporbar los cambios y actualizar en vercel"
