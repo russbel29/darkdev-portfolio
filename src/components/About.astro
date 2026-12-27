@@ -1,24 +1,22 @@
 ---
-import { Image } from 'astro:assets';
-import russbel from '../assets/russbel.jpg';
+import logo from '../assets/brand/darkdev-principal-sobre-oscuro.svg';
 const skills = ['HTML / CSS / JS', 'React & Tailwind', 'Inteligencia Artificial', 'UI/UX Design'];
 ---
 
 <section id="sobre-mi" class="scroll-mt-16 py-16 md:py-24 lg:py-28" aria-labelledby="sobre-mi-titulo">
   <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[4fr_7fr] md:gap-20 lg:px-8">
-    <!-- Photo: source is 200x250; px (not rem) on purpose so it never renders larger than the source on big screens -->
-    <figure data-reveal class="m-0 w-[200px] md:justify-self-start md:-rotate-[1.5deg] motion-reduce:rotate-0">
-      <Image
-        src={russbel}
-        alt="Russbel Celis, DarkDev"
-        width={200}
-        height={250}
-        class="block aspect-[4/5] h-auto w-full rounded object-cover"
+    <!-- Brand logo (vector): scales with the rem root -->
+    <div data-reveal class="flex justify-center md:justify-start">
+      <img
+        src={logo.src}
+        alt="Logo de DarkDev"
+        width="445"
+        height="396"
+        class="block h-auto w-full max-w-[18rem] md:max-w-[22rem]"
         loading="lazy"
         decoding="async"
       />
-      <figcaption class="mt-2 text-[0.8125rem] text-outline">Russbel «Dark» Celis · Guadalajara</figcaption>
-    </figure>
+    </div>
 
     <div data-reveal>
       <p class="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">Sobre mí</p>

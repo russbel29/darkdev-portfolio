@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../data/site';
+import logo from '../assets/brand/darkdev-horizontal-sobre-oscuro.svg';
 
 interface Props {
   brand: string;
@@ -18,8 +19,8 @@ const legal =
 <footer class="border-t border-outline-variant pb-24 pt-10">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
-      <a href="/" class="font-heading text-xl font-bold tracking-[-0.02em] text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary">
-        {brand.slice(0, 4)}<span class="text-primary-container">{brand.slice(4)}</span>
+      <a href="/" aria-label={`${brand}, inicio`} class="inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary">
+        <img src={logo.src} alt="" width="866" height="319" class="block h-10 w-auto" loading="lazy" decoding="async" />
       </a>
 
       <div class="flex gap-6">
