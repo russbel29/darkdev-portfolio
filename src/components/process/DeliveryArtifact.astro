@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+---
+
+<figure class="max-w-[30rem]">
+  <div
+    class="overflow-hidden rounded-xl border border-outline-variant bg-surface-container"
+    role="img"
+    aria-label="Tarjeta ilustrativa de entrega con video Loom"
+  >
+    <div class="grid aspect-[16/8] place-items-center border-b border-outline-variant bg-surface-dim" aria-hidden="true">
+      <span class="ml-1.5 block h-0 w-0 border-y-[0.9rem] border-l-[1.5rem] border-y-transparent border-l-on-surface"></span>
+    </div>
+    <div class="px-5 py-4">
+      <b class="block font-heading text-[1.0625rem] font-semibold">Cómo gestionar tu web</b>
+      <span class="text-[0.8125rem] text-outline">Video Loom · ilustrativo</span>
+      <ul class="mt-3 grid gap-1 text-[0.9375rem] text-on-surface-variant">
+        {['Landing publicada', 'Dominio configurado', 'Video explicativo'].map((item) => (
+          <li class="flex items-center gap-2"><Icon name="check_circle" class="text-primary" />{item}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</figure>

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import preview from '../../assets/divinas-lux-preview.png';
+---
+
+<figure class="max-w-[30rem]">
+  <div class="rounded-[0.625rem] border border-outline-variant bg-[#0a0a0e] p-2">
+    <div class="flex gap-1 px-0.5 pb-2" aria-hidden="true">
+      <i class="h-2 w-2 rounded-full bg-surface-highest"></i>
+      <i class="h-2 w-2 rounded-full bg-surface-highest"></i>
+      <i class="h-2 w-2 rounded-full bg-surface-highest"></i>
+    </div>
+    <Image
+      src={preview}
+      alt="Ejemplo de borrador: captura de la landing de Divinas Lux, salón y spa en San Juan de Lurigancho, con el titular «Haz brillar tu lado más divino»."
+      widths={[480, 720, 960]}
+      sizes="(min-width: 1024px) 30rem, 90vw"
+      loading="lazy"
+      class="block aspect-[16/10] h-auto w-full rounded-sm object-cover object-left-top"
+    />
+  </div>
+  <p class="mt-3 flex items-baseline gap-2 text-left rounded-lg border border-outline bg-surface-high px-3.5 py-2.5 text-sm text-on-surface">
+    <b class="whitespace-nowrap text-xs uppercase tracking-[0.06em] text-primary">Revisión 1</b>
+    <span>Ejemplo de comentario: «Cambia el título y agrega mis horarios».</span>
+  </p>
+  <p class="mt-3 text-sm text-on-surface-variant"><b class="text-on-surface">Revisiones:</b> Presencia 2 · Crecimiento 3 · Pro 5</p>
+  <figcaption class="mt-2 text-[0.8125rem] text-outline">Proyecto real usado como ejemplo de borrador.</figcaption>
+</figure>

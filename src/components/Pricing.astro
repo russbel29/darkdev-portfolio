@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 interface Props {
   waLink: string;
 }
@@ -63,48 +62,44 @@ const maintenance = {
   regularPrice: '$600',
   features: 'Cambios menores, dominio y hosting gestionados, respaldos.',
 };
+
+const btn =
+  'inline-flex min-h-[2.75rem] w-full items-center justify-center rounded-lg px-6 py-3 font-medium transition-[filter,border-color,color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary';
+const btnPrimary = `${btn} border border-transparent bg-primary-container text-on-primary-container hover:brightness-110`;
+const btnSecondary = `${btn} border border-outline-variant text-on-surface hover:border-primary hover:text-primary`;
 ---
 
-<section id="precios" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div data-reveal class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-4">Inversión</h2>
-      <p class="text-on-surface-variant text-lg">Sin letras pequeñas. Escoge tu plan.</p>
-    </div>
+<section id="precios" class="scroll-mt-16 bg-surface-low py-16 md:py-24 lg:py-28" aria-labelledby="precios-titulo">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <p class="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">Inversión</p>
+    <h2 id="precios-titulo" class="mb-4 text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+      Sin letras pequeñas. Escoge tu plan.
+    </h2>
 
-    <div class="grid md:grid-cols-3 gap-8 items-start">
+    <div class="mt-12 grid border-t border-outline-variant lg:grid-cols-3 lg:border-b">
       {plans.map((plan) => (
-        <div
+        <article
           data-reveal
           class:list={[
-            'relative glass-card rounded-2xl p-8 transition-all duration-500',
-            plan.highlighted
-              ? 'md:scale-105 border-2 border-primary-container neon-glow'
-              : 'border border-outline-variant/10',
+            'flex flex-col border-b border-outline-variant py-8 lg:border-b-0 lg:border-l lg:px-7 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0',
+            plan.highlighted &&
+              '-mt-px border-t-4 border-t-primary-container bg-surface-container px-5 lg:px-7 lg:pb-8 lg:pt-10',
           ]}
         >
           {plan.highlighted && (
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container text-xs font-semibold px-4 py-1 rounded-full">
-              Popular
-            </span>
+            <p class="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-primary">Popular</p>
           )}
-
-          <h3 class="text-lg font-heading font-semibold text-on-surface-variant mb-2">{plan.name}</h3>
-          <p class="text-sm text-outline line-through mb-1">
-            {plan.regularPrice} MXN
-          </p>
-          <p class="text-4xl font-heading font-bold text-on-surface mb-1">
+          <h3 class="font-heading text-xl font-semibold text-on-surface-variant">{plan.name}</h3>
+          <p class="mt-3 text-[0.9375rem] text-outline line-through">{plan.regularPrice} MXN</p>
+          <p class="font-heading text-[clamp(2.5rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.04em]">
             {plan.price}
-            <span class="text-base font-normal text-outline"> MXN</span>
+            <small class="font-body text-base font-normal tracking-normal text-outline"> MXN</small>
           </p>
-          <p class="text-xs text-secondary font-medium">Precio de lanzamiento</p>
+          <p class="mb-6 mt-1.5 text-[0.8125rem] font-semibold text-whatsapp">Precio de lanzamiento</p>
 
-          <hr class="border-outline-variant/10 my-6" />
-
-          <ul class="space-y-3 mb-8">
+          <ul class="mb-8 flex-1">
             {plan.features.map((feature) => (
-              <li class="flex items-start gap-3 text-sm text-on-surface-variant">
-                <Icon name="check_circle" class="text-secondary text-lg leading-5" />
+              <li class="flex gap-2.5 py-[0.3125rem] text-[0.9375rem] text-on-surface-variant before:flex-none before:font-bold before:text-primary before:content-['✓']">
                 {feature}
               </li>
             ))}
@@ -114,42 +109,34 @@ const maintenance = {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            class:list={[
-              'block w-full text-center py-3 rounded-lg font-medium text-sm transition-all',
-              plan.highlighted
-                ? 'bg-primary-container text-on-primary-container hover:brightness-110'
-                : 'border border-outline-variant text-on-surface hover:border-primary hover:text-primary',
-            ]}
+            class={plan.highlighted ? btnPrimary : btnSecondary}
           >
             {plan.cta}
           </a>
-        </div>
+        </article>
       ))}
     </div>
 
-    <div data-reveal class="mt-12 glass-card rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-outline-variant/10">
+    <div data-reveal class="grid items-center gap-4 border-b border-outline-variant py-6 lg:grid-cols-[1fr_auto_auto] lg:gap-10">
       <div>
-        <h3 class="text-lg font-heading font-semibold text-on-surface mb-1">Mantenimiento mensual</h3>
-        <p class="text-sm text-on-surface-variant">{maintenance.features}</p>
+        <h3 class="font-heading text-xl font-semibold">Mantenimiento mensual</h3>
+        <p class="text-[0.9375rem] text-on-surface-variant">{maintenance.features}</p>
       </div>
-      <div class="flex items-center gap-6 shrink-0">
-        <p class="text-2xl font-heading font-bold text-on-surface whitespace-nowrap">
-          <span class="text-sm font-normal text-outline line-through mr-2">{maintenance.regularPrice}</span>
-          {maintenance.price}
-          <span class="text-sm font-normal text-outline"> MXN/mes</span>
-        </p>
-        <a
-          href={waLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="border border-outline-variant text-on-surface px-5 py-2.5 rounded-lg font-medium text-sm hover:border-primary hover:text-primary transition-all whitespace-nowrap"
-        >
-          Consultar
-        </a>
-      </div>
+      <p class="whitespace-nowrap font-heading text-[1.75rem] font-bold">
+        <s class="mr-2 font-body text-[0.9375rem] font-normal text-outline">{maintenance.regularPrice}</s>{maintenance.price}
+        <small class="font-body text-[0.9375rem] font-normal text-outline"> MXN/mes</small>
+      </p>
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[2.75rem] items-center justify-center rounded-lg border border-outline-variant px-6 py-3 font-medium text-on-surface transition-[border-color,color] duration-300 hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
+      >
+        Consultar
+      </a>
     </div>
 
-    <p data-reveal class="text-center text-sm text-outline mt-10">
+    <p data-reveal class="mt-6 text-sm text-outline">
       * Precios en pesos mexicanos (MXN), IVA incluido. 50% de anticipo, 50% al entregar. Dominio propio no incluido.
     </p>
   </div>

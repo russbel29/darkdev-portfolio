@@ -1,72 +1,66 @@
 ---
+import HeroStage from './hero/HeroStage.astro';
+import WhatsAppGlyph from './hero/WhatsAppGlyph.astro';
+
 interface Props {
   waLink: string;
 }
 
 const { waLink } = Astro.props;
+
+const facts = [
+  { value: '< 5 días', label: 'Entrega veloz' },
+  { value: '100%', label: 'Responsive' },
+  { value: '1:1', label: 'Trato directo' },
+];
 ---
 
-<section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
-  <!-- Background effects -->
-  <div class="absolute inset-0 bg-grid"></div>
-  <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-primary-container/20 rounded-full blur-[100px]"></div>
-  <div class="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-secondary/10 rounded-full blur-[100px]"></div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <!-- Badge -->
-    <div data-reveal class="inline-flex items-center gap-2 bg-surface-container border border-outline-variant/20 rounded-full px-4 py-1.5 mb-8">
-      <span class="relative flex h-2.5 w-2.5">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
-      </span>
-      <span class="text-sm text-on-surface-variant">&#10022; Disponible para proyectos</span>
-    </div>
-
-    <!-- H1 -->
-    <h1 data-reveal class="font-heading text-5xl sm:text-6xl md:text-8xl font-bold tracking-tighter leading-[0.95] mb-6 max-w-5xl">
-      Landing pages que
-      <span class="gradient-text">convierten</span>
-      visitantes en clientes.
-    </h1>
-
-    <!-- Subtitle -->
-    <p data-reveal class="text-lg md:text-xl text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
-      Diseño y desarrollo landing pages profesionales para negocios
-      locales en Guadalajara y todo México. Con IA, en menos de 5 días.
-    </p>
-
-    <!-- Stats -->
-    <div data-reveal class="flex gap-8 md:gap-12 mb-10">
-      <div>
-        <p class="text-3xl md:text-4xl font-heading font-bold text-on-surface">&lt; 5 días</p>
-        <p class="text-sm text-outline mt-1">Entrega Veloz</p>
-      </div>
-      <div>
-        <p class="text-3xl md:text-4xl font-heading font-bold text-on-surface">100%</p>
-        <p class="text-sm text-outline mt-1">Responsive</p>
-      </div>
-      <div>
-        <p class="text-3xl md:text-4xl font-heading font-bold text-on-surface">1:1</p>
-        <p class="text-sm text-outline mt-1">Trato directo</p>
-      </div>
-    </div>
-
-    <!-- CTAs -->
-    <div data-reveal class="flex flex-wrap gap-4">
-      <a
-        href="#proyectos"
-        class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-6 py-3 rounded-lg font-medium hover:brightness-110 transition-all"
+<section class="pt-16" aria-labelledby="hero-title">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-6 sm:px-6 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-14 lg:px-8 lg:py-8">
+    <div>
+      <p class="mb-5 text-sm text-on-surface-variant">
+        Landing pages para negocios locales · Guadalajara y todo México
+      </p>
+      <h1
+        id="hero-title"
+        class="mb-6 font-heading text-[clamp(2.5rem,7.4vw,4.75rem)] font-bold leading-none tracking-[-0.045em] [text-wrap:balance] lg:text-[clamp(2.75rem,4.2vw,3.9rem)]"
       >
-        Ver mis proyectos
-      </a>
-      <a
-        href={waLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 border border-outline-variant text-on-surface px-6 py-3 rounded-lg font-medium hover:border-primary hover:text-primary transition-all"
-      >
-        Cotiza por WhatsApp &rarr;
-      </a>
+        <span class="block font-medium text-on-surface-variant">Que te encuentren en Google.</span>
+        <span class="block">Que te escriban por <u class="no-underline shadow-[inset_0_-0.16em_0_#25D366]">WhatsApp</u>.</span>
+      </h1>
+      <p class="mb-8 max-w-[32em] text-base leading-relaxed text-on-surface-variant sm:text-lg sm:leading-[1.6]">
+        <strong class="font-semibold text-on-surface">Landing pages que convierten visitantes en clientes.</strong>
+        Las hago con IA y código, directo contigo, y quedan listas en menos de 5 días.
+      </p>
+      <div id="hero-cta" class="mb-9 flex flex-wrap gap-x-4 gap-y-3">
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[2.75rem] w-full items-center justify-center gap-2.5 rounded-lg bg-whatsapp px-6 py-3 font-semibold text-[#0b141a] transition-[filter] duration-300 hover:brightness-110 sm:w-auto"
+        >
+          <WhatsAppGlyph class="h-5 w-5" />
+          Cotiza por WhatsApp
+        </a>
+        <a
+          href="#proyectos"
+          class="inline-flex min-h-[2.75rem] w-full items-center justify-center rounded-lg border border-outline-variant px-6 py-3 font-medium text-on-surface transition-all duration-300 hover:border-primary hover:text-primary sm:w-auto"
+        >
+          Ver mis proyectos
+        </a>
+      </div>
+      <ul class="m-0 grid list-none grid-cols-3 justify-start gap-x-6 gap-y-3 p-0 sm:flex sm:flex-wrap sm:gap-x-8">
+        {
+          facts.map((f) => (
+            <li class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+              <b class="whitespace-nowrap font-heading text-xl font-bold tracking-tight">{f.value}</b>
+              <span class="text-sm text-outline">{f.label}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
+
+    <HeroStage />
   </div>
 </section>

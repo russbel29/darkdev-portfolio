@@ -19,6 +19,7 @@ export default {
         'on-primary-container': '#ede0ff',
         secondary: '#4cd7f6',
         'secondary-dim': '#acedff',
+        whatsapp: '#25D366',
       },
       fontFamily: {
         heading: ['"Space Grotesk Variable"', '"Space Grotesk"', 'sans-serif'],

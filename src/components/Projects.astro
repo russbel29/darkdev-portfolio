@@ -1,117 +1,145 @@
 ---
 import { Image } from 'astro:assets';
-import brigithPreview from '../assets/brigith-perla-preview.png';
+import divinasPreview from '../assets/divinas-lux-preview.png';
 import Icon from './Icon.astro';
+
+// Data-driven: add a real project to `projects` (real: true) and it is featured;
+// concept entries (real: false) stay in the secondary list.
+// Upcoming real projects stay out of the page until they exist.
 const projects = [
   {
-    title: 'Brigith & Perla Beauty House',
-    category: 'Belleza',
-    description: 'Landing page elegante para estudio de belleza en San Juan de Lurigancho. Diseño cálido, sección de servicios, galería de trabajos y reserva directa por WhatsApp.',
-    stack: ['Astro', 'Tailwind', 'SEO'],
-    image: brigithPreview,
-    link: 'https://brigith-perla-beauty.vercel.app/',
-    badge: 'Cliente real',
+    title: 'Divinas Lux',
+    status: 'Cliente real',
+    description:
+      'Landing page para un salón y spa en San Juan de Lurigancho, Lima. Incluye servicios, galería de trabajos con fotos reales, ubicación, preguntas frecuentes y reserva directa por WhatsApp.',
+    details: [
+      ['Cliente', 'Negocio familiar en San Juan de Lurigancho, Lima, Perú'],
+      ['Giro', 'Salón y spa: manicure, pedicure, cabello, cejas y pestañas'],
+      ['Estado', 'En línea, con fotos y datos reales'],
+      ['Sitio en vivo', 'divinaslux.vercel.app'],
+      ['Stack', 'Astro, Tailwind, SEO'],
+    ],
+    image: divinasPreview,
+    caption: 'Captura de la landing en línea.',
+    link: 'https://divinaslux.vercel.app/',
+    showLink: true,
+    real: true,
   },
   {
     title: 'Fogón Criollo',
     category: 'Gastronomía',
+    stack: 'Astro, Tailwind',
     description: 'Propuesta de landing para restaurante con menú digital y reservas por WhatsApp.',
-    stack: ['Astro', 'Tailwind'],
-    icon: 'restaurant',
-    gradient: 'from-orange-950 to-red-900',
-    link: null,
-    badge: 'Concepto',
+    real: false,
   },
   {
     title: 'Estudio Lex',
     category: 'Legal',
+    stack: 'Vanilla JS, SEO, Accesibilidad',
     description: 'Propuesta de landing corporativa para un despacho de asesoría legal.',
-    stack: ['Vanilla JS', 'SEO', 'Accesibilidad'],
-    icon: 'gavel',
-    gradient: 'from-slate-900 to-zinc-800',
-    link: null,
-    badge: 'Concepto',
+    real: false,
   },
 ];
+
+const real = projects.filter((p) => p.real);
+const concepts = projects.filter((p) => !p.real);
 ---
 
-<section id="proyectos" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div data-reveal class="mb-12">
-      <p class="text-sm text-secondary font-medium uppercase tracking-widest mb-2">Portafolio Seleccionado</p>
-      <h2 class="text-4xl md:text-5xl font-heading font-bold tracking-tight">Proyectos recientes</h2>
-      <p class="text-on-surface-variant mt-3 max-w-2xl">
-        Trabajo con clientes reales y propuestas conceptuales que muestran mi estilo.
-      </p>
-    </div>
+<section id="proyectos" class="scroll-mt-16 py-[4.5rem] lg:py-28" aria-labelledby="proyectos-titulo">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <p class="mb-4 flex items-baseline gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
+      <span class="text-primary">01</span> Trabajo
+    </p>
+    <h2 id="proyectos-titulo" class="mb-4 max-w-[18ch] text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+      Trabajo real, tal como está hoy.
+    </h2>
+    <p class="mb-12 max-w-[36rem] text-[1.125rem] leading-relaxed text-on-surface-variant">
+      Un proyecto real y propuestas de concepto que muestran mi estilo. Lo que es concepto, lo marco como concepto.
+    </p>
 
-    <div class="grid gap-8 md:grid-cols-3">
-      {projects.map((project) => (
-        <div
-          data-reveal
-          class="group glass-card rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:neon-glow"
+    {real.map((project, i) => (
+      <article class="mb-20 grid items-center gap-6 min-[900px]:grid-cols-12 min-[900px]:gap-12">
+        <figure
+          class:list={[
+            'm-0 min-w-0',
+            i % 2 === 0 ? 'min-[900px]:col-[1/8]' : 'min-[900px]:col-[6/13] min-[900px]:row-start-1',
+          ]}
         >
-          <!-- Preview image or gradient placeholder -->
-          <div class={`relative h-48 overflow-hidden ${!project.image ? `bg-gradient-to-br ${project.gradient} flex items-center justify-center` : ''}`}>
-            {project.image ? (
-              <Image
-                src={project.image}
-                alt={`Preview de ${project.title}`}
-                width={640}
-                height={400}
-                widths={[400, 640]}
-                sizes="(min-width: 768px) 33vw, 100vw"
-                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <Icon name={project.icon} class="text-5xl text-white/60" />
-            )}
-            <span class="absolute top-3 left-3 bg-surface/80 text-on-surface-variant text-xs px-3 py-1 rounded-full backdrop-blur-sm">
-              {project.category}
-            </span>
-            <span
-              class:list={[
-                'absolute top-3 right-3 text-xs px-3 py-1 rounded-full backdrop-blur-sm font-medium',
-                project.link ? 'bg-secondary/90 text-surface-dim' : 'bg-surface/80 text-outline border border-outline-variant/30',
-              ]}
+          <div class="rounded-[0.625rem] border border-outline-variant bg-[#0a0a0e] p-2 shadow-[0_1.25rem_2.25rem_-0.75rem_rgba(0,0,0,0.6)]">
+            <div class="flex gap-1 px-0.5 pb-2" aria-hidden="true">
+              <i class="h-[0.45rem] w-[0.45rem] rounded-full bg-surface-highest"></i>
+              <i class="h-[0.45rem] w-[0.45rem] rounded-full bg-surface-highest"></i>
+              <i class="h-[0.45rem] w-[0.45rem] rounded-full bg-surface-highest"></i>
+            </div>
+            <Image
+              src={project.image}
+              alt={`Captura de la landing de ${project.title}`}
+              width={900}
+              widths={[480, 900, 1400]}
+              sizes="(min-width: 900px) 58vw, 100vw"
+              class="block aspect-[16/10] h-auto w-full rounded-[0.2rem] object-cover object-left-top"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          {project.caption && <figcaption class="mt-2.5 text-[0.8125rem] text-outline">{project.caption}</figcaption>}
+        </figure>
+
+        <div
+          class:list={[
+            'min-w-0',
+            i % 2 === 0 ? 'min-[900px]:col-[8/13]' : 'min-[900px]:col-[1/6] min-[900px]:row-start-1',
+          ]}
+        >
+          <p class="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-on-surface">
+            <span class="h-2.5 w-2.5 rounded-full bg-whatsapp" aria-hidden="true"></span>
+            {project.status}
+          </p>
+          <h3 class="mb-4 font-heading text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+            {project.title}
+          </h3>
+          <p class="mb-6 max-w-[30rem] leading-[1.65] text-on-surface-variant">{project.description}</p>
+          <dl class="grid max-w-[32rem] grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-outline-variant pt-4 text-[0.9375rem]">
+            {project.details.map(([label, value]) => (
+              <>
+                <dt class="text-outline">{label}</dt>
+                <dd class="m-0 text-on-surface">{value}</dd>
+              </>
+            ))}
+          </dl>
+          {project.link && project.showLink && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
             >
-              {project.badge}
-            </span>
-          </div>
-
-          <!-- Content -->
-          <div class="p-6 flex flex-col gap-4">
-            <div>
-              <h3 class="text-xl font-heading font-semibold text-on-surface mb-2">{project.title}</h3>
-              <p class="text-sm text-on-surface-variant leading-relaxed">{project.description}</p>
-            </div>
-
-            <!-- Stack tags -->
-            <div class="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <span class="text-xs bg-surface-high text-on-surface-variant px-2.5 py-1 rounded-md">
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <!-- Link al sitio -->
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 text-sm text-secondary font-medium hover:underline mt-auto"
-              >
-                Ver sitio en vivo
-                <Icon name="open_in_new" class="text-base" />
-              </a>
-            )}
-          </div>
+              Ver sitio en vivo
+              <Icon name="open_in_new" class="text-base" />
+            </a>
+          )}
         </div>
-      ))}
-    </div>
+      </article>
+    ))}
+
+    {concepts.length > 0 && (
+      <div class="border-t border-outline-variant pt-6">
+        <h3 class="mb-2 text-sm font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
+          Conceptos · propuestas mías, no son clientes
+        </h3>
+        <ul class="list-none p-0">
+          {concepts.map((c) => (
+            <li class="grid gap-x-2 gap-y-1 border-b border-outline-variant py-4 min-[900px]:grid-cols-[11rem_14rem_1fr] min-[900px]:items-baseline min-[900px]:gap-x-6">
+              <span class="w-fit rounded border border-dashed border-outline px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.06em] text-on-surface-variant">Concepto</span>
+              <b class="font-heading text-lg font-semibold">{c.title}</b>
+              <div>
+                <p class="max-w-[40rem] text-[0.9375rem] text-on-surface-variant">{c.description}</p>
+                <span class="mt-1 block text-[0.8125rem] text-outline">{c.category} · {c.stack}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
 </section>

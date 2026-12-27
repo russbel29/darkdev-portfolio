@@ -1,4 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#7c3aed"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="36" fill="#ede0ff">D</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>DarkDev - icono-app</title>
+  <defs>
+    <linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="106" y1="217" x2="106" y2="406"><stop offset="0" stop-color="#5C8FF5"/><stop offset="1" stop-color="#6944D6"/></linearGradient>
+    <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="172" y1="352" x2="157" y2="406"><stop offset="0" stop-color="#4632B0"/><stop offset="1" stop-color="#241B5E"/></linearGradient>
+    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="199" y1="256" x2="313" y2="256"><stop offset="0" stop-color="#5C8FF5"/><stop offset="1" stop-color="#6944D6"/></linearGradient>
+    <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="199" y1="256" x2="313" y2="256"><stop offset="0" stop-color="#5C8FF5"/><stop offset="1" stop-color="#6944D6"/></linearGradient>
+    <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="199" y1="256" x2="313" y2="256"><stop offset="0" stop-color="#5C8FF5"/><stop offset="1" stop-color="#6944D6"/></linearGradient>
+  </defs>
+  <g id="fondo">
+    <path d="M112 0 L400 0 C461.856 0 512 50.144 512 112 L512 400 C512 461.856 461.856 512 400 512 L112 512 C50.144 512 0 461.856 0 400 L0 112 C0 50.144 50.144 0 112 0 Z" fill="#090B12" stroke="none"/>
+  </g>
+  <g id="monograma">
+    <path d="M106 106 L263.5 106 C342.201 106 406 173.157 406 256 C406 338.843 342.201 406 263.5 406 L166 406 L232 352 L263.5 352 C307.407 352 343 309.019 343 256 C343 202.981 307.407 160 263.5 160 L106 160 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M106 256 L172 217 L172 352 L106 406 Z" fill="url(#g0)" stroke="none"/>
+    <path d="M106 406 L172 352 L232 352 L166 406 Z" fill="url(#g1)" stroke="none"/>
+    <path d="M226 232 L199 256 L226 280" fill="none" stroke="url(#g2)" stroke-width="12.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M266.5 227.5 L248.5 284.5" fill="none" stroke="url(#g3)" stroke-width="12.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M286 232 L313 256 L286 280" fill="none" stroke="url(#g4)" stroke-width="12.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "ovcynq6j",
+      "file": "01-producto-al-frente.html",
+      "selector": "body > main > section:nth-of-type(1) > div:nth-of-type(2) > div > figure > div > div:nth-of-type(1) > img",
+      "excerpt": "Landing de Brigith & Perla Beauty House: titular «Belleza que se siente como estar en casa» con botón Reservar por WhatsApp.",
+      "comment": "por ahora esta bien que usemos este proyecto, fue una demo pero le voy a proponer al ingeniero con el que trabajo si puedo hacerlo una landing para que tenga en un solo lugar todas sus URL de youtube, ay que tiene un canal cristiano o catolico no recuerdo y ese será nuestro proyecto estrella ya que es una persona real y a cambio puedo pedir influencia",
+      "createdAt": "2026-12-24T05:25:40.905Z",
+      "status": "resolved",
+      "sentAt": "2026-12-24T05:25:40.916Z",
+      "resolvedAt": "2026-12-24T05:25:52.179Z",
+      "resolution": "Sin cambios: se mantiene Brigith & Perla por ahora; el futuro proyecto estrella (landing del canal de YouTube) lo reemplazará."
+    }
+  ]
+}

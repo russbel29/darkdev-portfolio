@@ -1,0 +1,33 @@
+---
+// Only claims the site already makes elsewhere (Pricing: "Entrega en 5 días",
+// "50% de anticipo, 50% al entregar", IVA incluido; Contact: "menos de 24 horas").
+const benefits = [
+  { figure: '5 días', title: 'Entrega veloz', text: 'El plan Presencia se entrega en 5 días, no en semanas de agencia.' },
+  { figure: '24 h', title: 'Respuesta rápida', text: 'Me cuentas tu proyecto y respondo en menos de 24 horas.' },
+  { figure: '50 / 50', title: 'Pago claro', text: '50% de anticipo y 50% al entregar. Precios en pesos, IVA incluido.' },
+  { figure: '1:1', title: 'Trato directo', text: 'Hablas conmigo, no con un equipo ni con un sistema de tickets.' },
+];
+---
+
+<section id="beneficios" class="scroll-mt-16 py-[4.5rem] lg:py-28" aria-labelledby="beneficios-titulo">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <p class="mb-4 flex items-baseline gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
+      <span class="text-primary">03</span> Qué cambia para ti
+    </p>
+    <h2 id="beneficios-titulo" class="mb-5 max-w-[20ch] text-balance font-heading text-[clamp(2rem,5.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+      Una página que trabaja mientras tú atiendes.
+    </h2>
+    <p class="max-w-[36rem] text-[1.125rem] leading-relaxed text-on-surface-variant">
+      Te encuentran en Google (con tu Perfil de Negocio dado de alta), ven tu oferta clara, se ve bien en el celular y te escriben por WhatsApp con el mensaje ya escrito.
+    </p>
+    <ul class="mt-12 grid list-none gap-10 p-0 md:grid-cols-2 md:gap-x-20 md:gap-y-12 md:pb-16">
+      {benefits.map((b) => (
+        <li class="border-t-2 border-on-surface pt-4 md:even:translate-y-16">
+          <b class="mb-3 block font-heading text-[clamp(3rem,8vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.05em]">{b.figure}</b>
+          <h3 class="mb-1.5 font-heading text-xl font-semibold">{b.title}</h3>
+          <p class="max-w-[24rem] text-on-surface-variant">{b.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

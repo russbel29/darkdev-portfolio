@@ -1,4 +1,6 @@
 ---
+import logo from '../assets/brand/darkdev-horizontal-sobre-oscuro.svg';
+
 interface Props {
   brand: string;
   waLink: string;
@@ -11,8 +13,8 @@ const { brand, waLink } = Astro.props;
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
-      <a href="/" class="text-xl font-heading font-bold text-on-surface">
-        {brand.slice(0, 4)}<span class="text-primary-container">{brand.slice(4)}</span>
+      <a href="/" aria-label={`${brand}, inicio`} class="inline-flex items-center">
+        <img src={logo.src} alt="" width="866" height="319" class="block h-8 w-auto" decoding="async" />
       </a>
 
       <!-- Desktop Links -->
@@ -21,6 +23,7 @@ const { brand, waLink } = Astro.props;
         <a data-nav-link href="/#proceso" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Proceso</a>
         <a data-nav-link href="/#precios" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Precios</a>
         <a data-nav-link href="/#sobre-mi" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Sobre mí</a>
+        <a data-nav-link href="/#preguntas" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Preguntas</a>
         <a data-nav-link href="/#contacto" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
       </div>
 
@@ -54,6 +57,7 @@ const { brand, waLink } = Astro.props;
       <a data-nav-link href="/#proceso" class="text-on-surface-variant hover:text-primary transition-colors">Proceso</a>
       <a data-nav-link href="/#precios" class="text-on-surface-variant hover:text-primary transition-colors">Precios</a>
       <a data-nav-link href="/#sobre-mi" class="text-on-surface-variant hover:text-primary transition-colors">Sobre mí</a>
+        <a data-nav-link href="/#preguntas" class="text-on-surface-variant hover:text-primary transition-colors">Preguntas</a>
       <a data-nav-link href="/#contacto" class="text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
       <a
         href={waLink}

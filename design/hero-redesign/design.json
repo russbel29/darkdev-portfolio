@@ -1,0 +1,27 @@
+{
+  "title": "Hero DarkDev",
+  "brief": "Rediseño del hero del portafolio DarkDev (landing pages para negocios locales de Guadalajara, México) para que se vea hecho por una persona y no por una plantilla de IA: sin texto en degradado morado/cyan, sin blobs de brillo, sin cuadrícula tenue, sin glassmorphism ni badge pulsante; con la mitad derecha de escritorio bien aprovechada. Base oscura y violeta #7c3aed con moderación.",
+  "artboards": [
+    {
+      "file": "01-producto-al-frente.html",
+      "title": "Producto al frente",
+      "tradeoff": "El trabajo real (landing de Brigith & Perla en laptop + teléfono) vende por sí solo y solo usa tokens del sistema; pero depende de tener un solo proyecto real y el teléfono es un recorte de la captura de escritorio, no una captura móvil.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-editorial-humano.html",
+      "title": "Editorial / humano",
+      "tradeoff": "Tipografía a gran escala, retrato real y anotaciones a mano le dan personalidad y confianza personal; la foto es pequeña y formal (200x250) y introduce un acento cálido ámbar fuera del sistema; no muestra el producto.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-resultado-primero.html",
+      "title": "Resultado primero",
+      "tradeoff": "Habla del resultado del dueño del negocio (te encuentran, te escriben) con un chat de ejemplo y la landing real; menos protagonismo a la marca personal y la tecnología, y el chat es ilustrativo (rotulado como tal).",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
