@@ -3,7 +3,7 @@ const whatsapp = '523329229104';
 const whatsappMsg = encodeURIComponent('Hola Dark, quiero una landing page');
 
 export const SITE = {
-  url: 'https://darkdev-portfolio.vercel.app',
+  url: 'https://darkdevstudio.dev',
   brand: 'DarkDev',
   name: 'Russbel Celis Celestino',
   alias: 'Dark',
